@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaMart – Authentic Indonesian Products</title>
+  <meta name="description" content="Shop authentic Indonesian products delivered worldwide. Batik, spices, handicrafts, coffee & more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brand: #E8400C;
+      --brand-dark: #C23208;
+      --brand-light: #FEF0EC;
+      --gold: #F5A623;
+      --surface: #ffffff;
+      --surface-2: #F7F6F4;
+      --surface-3: #EFEDE8;
+      --text: #1A1A18;
+      --text-2: #4A4A45;
+      --text-3: #787870;
+      --border: #E2E0DB;
+      --success: #1A8C5B;
+      --success-bg: #E8F5EE;
+    }
+    .dark {
+      --brand: #F5633A;
+      --brand-dark: #E8400C;
+      --brand-light: #2A1510;
+      --gold: #F5A623;
+      --surface: #141412;
+      --surface-2: #1E1D1A;
+      --surface-3: #282724;
+      --text: #F0EDE8;
+      --text-2: #B8B5AE;
+      --text-3: #7A7870;
+      --border: #2E2D29;
+      --success: #3AB87A;
+      --success-bg: #0D2218;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.6;
+    }
+    .brand-font { font-family: 'Fraunces', Georgia, serif; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--surface-2); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    /* Transitions */
+    .transition-all { transition: all 0.2s ease; }
+    /* Animations */
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+    @keyframes shimmer { to { background-position: 200% 0; } }
+    .slide-in { animation: slideIn 0.3s ease forwards; }
+    .slide-up { animation: slideUp 0.4s ease forwards; }
+    .fade-in { animation: fadeIn 0.3s ease forwards; }
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 6px;
+    }
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: var(--text); color: var(--surface);
+      padding: 12px 18px; border-radius: 10px;
+      font-size: 14px; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: slideUp 0.3s ease;
+    }
+    /* Badge */
+    .badge {
+      position: absolute; top: -6px; right: -6px;
+      background: var(--brand); color: white;
+      font-size: 11px; font-weight: 700;
+      width: 18px; height: 18px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    /* Product card hover */
+    .product-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    /* Button styles */
+    .btn-primary {
+      background: var(--brand); color: white;
+      padding: 10px 20px; border-radius: 8px;
+      font-weight: 600; font-size: 14px;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text);
+      padding: 10px 20px; border-radius: 8px;
+      font-weight: 500; font-size: 14px;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--surface-3); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      padding: 8px 16px; border-radius: 8px;
+      font-weight: 500; font-size: 14px;
+      border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: var(--surface-2); }
+    /* Input styles */
+    .input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input:focus { border-color: var(--brand); }
+    .input::placeholder { color: var(--text-3); }
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    /* Star rating */
+    .star { color: var(--gold); }
+    /* Rating bar */
+    .rating-bar-fill {
+      background: linear-gradient(90deg, var(--gold) 0%, #F0C040 100%);
+      height: 100%; border-radius: 4px;
+    }
+    /* Dropdown */
+    .dropdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+    /* Tag/chip */
+    .chip {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px; font-weight: 500;
+      color: var(--text-2);
+    }
+    .chip.active {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th { background: var(--surface-2); color: var(--text-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-2); }
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Progress bar */
+    .progress-bar {
+      background: var(--surface-3); border-radius: 100px; height: 6px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--gold) 100%);
+      transition: width 0.5s ease;
+    }
+    /* Divider */
+    hr { border: none; border-top: 1px solid var(--border); }
+    /* Flags */
+    .flag { font-size: 18px; }
+    /* Scrollable horizontal */
+    .scroll-x { overflow-x: auto; scrollbar-width: none; }
+    .scroll-x::-webkit-scrollbar { display: none; }
+    /* Image skeleton */
+    .img-skeleton {
+      background: var(--surface-3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-3);
+    }
+    /* Quantity stepper */
+    .qty-btn {
+      width: 32px; height: 32px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 500; color: var(--text);
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: var(--surface-3); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+// ============================================================
+// NUSAMART - Complete E-commerce Application
+// React-powered, all-in-one SPA
+// ============================================================
+import { createElement as h, useState, useEffect, useContext, createContext, useRef, useCallback, useMemo, useReducer } from 'https://esm.sh/react@18';
+import { createRoot } from 'https://esm.sh/react-dom@18/client';
+
+// ============================================================
+// DATA LAYER
+// ============================================================
+
+const PRODUCTS_DATA = [
+  { id: 1, name: 'Premium Javanese Batik Tulis', nameId: 'Batik Tulis Jawa Premium', category: 'Fashion', price: 89.99, originalPrice: 120, currency: 'USD', stock: 24, rating: 4.8, reviews: 347, sold: 1240, images: ['https://i.imgur.com/UOmJeuV.jpeg'], origin: 'Solo, Central Java', description: 'Handcrafted batik using traditional wax-resist technique by master artisans from Solo. Each piece is unique, taking 2-4 weeks to complete.', descriptionId: 'Batik tulis yang dibuat dengan tangan menggunakan teknik wax-resist tradisional oleh pengrajin master dari Solo.', tags: ['Handmade', 'Traditional', 'Limited'], weight: 0.3, sku: 'BTK-001', featured: true, new: false },
+  { id: 2, name: 'Sumatra Single Origin Coffee 250g', nameId: 'Kopi Single Origin Sumatera 250g', category: 'Food & Beverage', price: 18.99, originalPrice: 22, currency: 'USD', stock: 89, rating: 4.9, reviews: 892, sold: 5621, images: ['https://i.imgur.com/BBp95Fw_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Aceh, Sumatra', description: 'World-renowned Gayo coffee from the highlands of Aceh. Full-bodied with earthy notes, low acidity. Specialty grade, shade-grown.', descriptionId: 'Kopi Gayo terkenal dari dataran tinggi Aceh. Berisi penuh dengan nuansa tanah, keasaman rendah.', tags: ['Organic', 'Specialty Grade', 'Fair Trade'], weight: 0.25, sku: 'CFF-001', featured: true, new: false },
+  { id: 3, name: 'Balinese Silver Jewelry Set', nameId: 'Set Perhiasan Perak Bali', category: 'Jewelry', price: 145.00, originalPrice: 180, currency: 'USD', stock: 12, rating: 4.7, reviews: 156, sold: 432, images: ['https://i.imgur.com/M8EWdfT_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Celuk, Bali', description: 'Sterling 925 silver handcrafted by Balinese silversmiths using ancient filigree techniques passed down through generations.', descriptionId: 'Perak sterling 925 yang dibuat dengan tangan oleh pengrajin perak Bali menggunakan teknik filigri kuno.', tags: ['925 Silver', 'Handmade', 'Artisan'], weight: 0.15, sku: 'JWL-001', featured: true, new: true },
+  { id: 4, name: 'Traditional Wayang Kulit Puppet', nameId: 'Wayang Kulit Tradisional', category: 'Art & Crafts', price: 65.00, originalPrice: null, currency: 'USD', stock: 7, rating: 4.6, reviews: 89, sold: 203, images: ['https://i.imgur.com/uvuipxr_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Yogyakarta, Java', description: 'Authentic shadow puppet made from buffalo leather by dalang masters. Each puppet represents a character from Mahabharata or Ramayana.', descriptionId: 'Wayang kulit otentik yang dibuat dari kulit kerbau oleh dalang ahli.', tags: ['UNESCO Heritage', 'Leather', 'Art'], weight: 0.4, sku: 'WYG-001', featured: false, new: true },
+  { id: 5, name: 'Lombok Handwoven Songket Scarf', nameId: 'Selendang Songket Tenun Lombok', category: 'Fashion', price: 54.00, originalPrice: 70, currency: 'USD', stock: 31, rating: 4.5, reviews: 214, sold: 876, images: ['https://i.imgur.com/hJmzypx_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Lombok, NTB', description: 'Traditional woven textile featuring gold and silver metallic thread patterns. Took 3 weeks to weave on traditional looms.', descriptionId: 'Tekstil tenun tradisional dengan pola benang metalik emas dan perak.', tags: ['Handwoven', 'Gold Thread', 'Traditional'], weight: 0.2, sku: 'SGK-001', featured: false, new: false },
+  { id: 6, name: 'Toraja Robusta Coffee Beans 500g', nameId: 'Biji Kopi Robusta Toraja 500g', category: 'Food & Beverage', price: 24.99, originalPrice: null, currency: 'USD', stock: 145, rating: 4.8, reviews: 567, sold: 3210, images: ['https://i.imgur.com/ivgJ9nz_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Toraja, Sulawesi', description: 'Grown at 1400-2100m altitude. Strong, bold flavor with hints of dark chocolate and spice. Wet-hulled processing method.', descriptionId: 'Ditanam pada ketinggian 1400-2100m. Rasa kuat dengan sentuhan coklat gelap dan rempah.', tags: ['High Altitude', 'Bold Flavor', 'Wet Hulled'], weight: 0.5, sku: 'CFF-002', featured: false, new: false },
+  { id: 7, name: 'Jepara Teak Wood Carving', nameId: 'Ukiran Kayu Jati Jepara', category: 'Home Decor', price: 189.00, originalPrice: 240, currency: 'USD', stock: 5, rating: 4.9, reviews: 67, sold: 134, images: ['https://i.imgur.com/v0NGJoA_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Jepara, Central Java', description: 'Intricately carved teak wood panel by Jepara master craftsmen. FSC certified sustainable teak, finished with natural oils.', descriptionId: 'Panel kayu jati yang diukir rumit oleh pengrajin master Jepara. Kayu jati berkelanjutan bersertifikat FSC.', tags: ['FSC Certified', 'Sustainable', 'Master Craft'], weight: 3.5, sku: 'WCD-001', featured: false, new: false },
+  { id: 8, name: 'Rempah Nusantara Spice Kit', nameId: 'Kit Rempah Nusantara', category: 'Food & Beverage', price: 32.00, originalPrice: 40, currency: 'USD', stock: 67, rating: 4.7, reviews: 423, sold: 2105, images: ['https://i.imgur.com/RoNAUwd_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Various Islands', description: 'Curated collection of 12 authentic Indonesian spices: cloves, nutmeg, galangal, turmeric, candlenuts, and more. Perfect for rendang, soto, and opor.', descriptionId: 'Koleksi 12 rempah Indonesia otentik: cengkeh, pala, lengkuas, kunyit, kemiri, dan lainnya.', tags: ['12 Spices', 'Organic', 'Gift Set'], weight: 0.8, sku: 'SPC-001', featured: true, new: false },
+  { id: 9, name: 'Tenun Ikat Ende Flores Fabric', nameId: 'Kain Tenun Ikat Ende Flores', category: 'Fashion', price: 78.00, originalPrice: null, currency: 'USD', stock: 18, rating: 4.6, reviews: 132, sold: 458, images: ['https://i.imgur.com/5FBEfRh_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Ende, Flores NTT', description: 'Traditional ikat weaving from Flores using natural plant-based dyes. Geometric patterns tell stories of local mythology and nature.', descriptionId: 'Tenun ikat tradisional dari Flores menggunakan pewarna alami berbasis tanaman.', tags: ['Natural Dye', 'Geometric', 'Cultural'], weight: 0.35, sku: 'TNI-001', featured: false, new: true },
+  { id: 10, name: 'Kalimantan Rattan Basket Set', nameId: 'Set Keranjang Rotan Kalimantan', category: 'Home Decor', price: 55.00, originalPrice: 68, currency: 'USD', stock: 22, rating: 4.5, reviews: 198, sold: 723, images: ['https://i.imgur.com/UL0GQnj_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'West Kalimantan', description: 'Set of 3 hand-woven rattan baskets of varying sizes. Natural finish, eco-friendly material. Great for storage or decor.', descriptionId: 'Set 3 keranjang rotan anyaman tangan dengan berbagai ukuran. Ramah lingkungan.', tags: ['Eco-Friendly', 'Set of 3', 'Natural'], weight: 1.2, sku: 'RTN-001', featured: false, new: false },
+  { id: 11, name: 'Bali Silver Kris Pendant', nameId: 'Liontin Keris Perak Bali', category: 'Jewelry', price: 45.00, originalPrice: null, currency: 'USD', stock: 35, rating: 4.4, reviews: 89, sold: 312, images: ['https://i.imgur.com/t0eTbdN_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Ubud, Bali', description: 'Sterling silver miniature kris (traditional dagger) pendant. Symbol of protection and power in Javanese culture.', descriptionId: 'Liontin keris miniatur perak sterling. Simbol perlindungan dan kekuatan dalam budaya Jawa.', tags: ['925 Silver', 'Cultural Symbol', 'Gift'], weight: 0.05, sku: 'JWL-002', featured: false, new: false },
+  { id: 12, name: 'Papua Asmat Wood Sculpture', nameId: 'Patung Kayu Asmat Papua', category: 'Art & Crafts', price: 220.00, originalPrice: null, currency: 'USD', stock: 3, rating: 5.0, reviews: 24, sold: 47, images: ['https://i.imgur.com/2fnOOc6_d.jpeg?maxwidth=520&shape=thumb&fidelity=high'], origin: 'Asmat, Papua', description: 'Authentic Asmat sculpture carved by indigenous craftsmen from Papua. Each piece carries spiritual significance and is one-of-a-kind.', descriptionId: 'Patung Asmat otentik yang diukir oleh pengrajin asli Papua. Setiap karya memiliki makna spiritual dan merupakan satu-satunya.', tags: ['Rare', 'Indigenous', 'Spiritual'], weight: 2.1, sku: 'WCS-001', featured: false, new: true },
+];
+
+const CATEGORIES = ['All', 'Fashion', 'Food & Beverage', 'Jewelry', 'Art & Crafts', 'Home Decor'];
+
+const ORDERS_DATA = [
+  { id: 'NM-2024-001', userId: 'user1', date: '2024-01-15', status: 'Delivered', total: 127.98, items: [{ productId: 1, qty: 1 }, { productId: 2, qty: 2 }], tracking: 'ID123456789', address: '123 Main St, New York, USA', paymentMethod: 'Credit Card' },
+  { id: 'NM-2024-002', userId: 'user1', date: '2024-01-20', status: 'In Transit', total: 89.99, items: [{ productId: 3, qty: 1 }], tracking: 'ID987654321', address: '456 Oak Ave, London, UK', paymentMethod: 'PayPal' },
+  { id: 'NM-2024-003', userId: 'user1', date: '2024-01-25', status: 'Processing', total: 56.00, items: [{ productId: 8, qty: 1 }, { productId: 6, qty: 1 }], tracking: null, address: '789 Pine Rd, Sydney, AUS', paymentMethod: 'Credit Card' },
+];
+
+// ============================================================
+// INTERNATIONALIZATION
+// ============================================================
+const translations = {
+  en: {
+    brand: 'NusaMart',
+    tagline: 'Authentic Indonesian Products, Worldwide',
+    search: 'Search for batik, coffee, spices...',
+    home: 'Home',
+    products: 'Products',
+    orders: 'My Orders',
+    account: 'Account',
+    admin: 'Admin',
+    cart: 'Cart',
+    wishlist: 'Wishlist',
+    login: 'Log In',
+    logout: 'Log Out',
+    signup: 'Sign Up',
+    featured: 'Featured Products',
+    newArrivals: 'New Arrivals',
+    bestsellers: 'Best Sellers',
+    allProducts: 'All Products',
+    categories: 'Categories',
+    addToCart: 'Add to Cart',
+    buyNow: 'Buy Now',
+    outOfStock: 'Out of Stock',
+    reviews: 'reviews',
+    sold: 'sold',
+    origin: 'Origin',
+    inStock: 'In Stock',
+    pieces: 'pieces',
+    cartEmpty: 'Your cart is empty',
+    cartEmptyDesc: 'Discover authentic Indonesian products',
+    shopNow: 'Shop Now',
+    subtotal: 'Subtotal',
+    shipping: 'Shipping',
+    tax: 'Tax',
+    total: 'Total',
+    checkout: 'Checkout',
+    continueShopping: 'Continue Shopping',
+    orderSummary: 'Order Summary',
+    paymentInfo: 'Payment Information',
+    shippingAddress: 'Shipping Address',
+    placeOrder: 'Place Order',
+    orderSuccess: 'Order placed successfully!',
+    orderSuccessDesc: 'Thank you for your purchase. You will receive a confirmation email shortly.',
+    myOrders: 'My Orders',
+    trackOrder: 'Track Order',
+    orderStatus: { Processing: 'Processing', 'In Transit': 'In Transit', Delivered: 'Delivered', Cancelled: 'Cancelled' },
+    profile: 'Profile',
+    settings: 'Settings',
+    darkMode: 'Dark Mode',
+    language: 'Language',
+    name: 'Full Name',
+    email: 'Email Address',
+    password: 'Password',
+    phone: 'Phone Number',
+    address: 'Address',
+    save: 'Save Changes',
+    cancel: 'Cancel',
+    adminPanel: 'Admin Panel',
+    dashboard: 'Dashboard',
+    inventory: 'Inventory',
+    totalRevenue: 'Total Revenue',
+    totalOrders: 'Total Orders',
+    activeProducts: 'Active Products',
+    totalCustomers: 'Total Customers',
+    recentOrders: 'Recent Orders',
+    quickStats: 'Quick Stats',
+    editProduct: 'Edit Product',
+    addProduct: 'Add Product',
+    deleteProduct: 'Delete Product',
+    stock: 'Stock',
+    price: 'Price',
+    category: 'Category',
+    status: 'Status',
+    actions: 'Actions',
+    filter: 'Filter',
+    sortBy: 'Sort By',
+    priceAsc: 'Price: Low to High',
+    priceDesc: 'Price: High to Low',
+    rating: 'Rating',
+    newest: 'Newest',
+    popular: 'Most Popular',
+    off: '% OFF',
+    free: 'Free',
+    freeShipping: 'Free Shipping',
+    freeShippingOver: 'Free shipping on orders over $75',
+    estimatedDelivery: 'Estimated Delivery',
+    days: 'days',
+    removeFromCart: 'Remove',
+    quantity: 'Quantity',
+    productDetails: 'Product Details',
+    description: 'Description',
+    specifications: 'Specifications',
+    customerReviews: 'Customer Reviews',
+    writeReview: 'Write a Review',
+    relatedProducts: 'Related Products',
+    addedToCart: 'Added to cart!',
+    addedToWishlist: 'Added to wishlist!',
+    greeting: 'Good day',
+    welcomeBack: 'Welcome back',
+    newCustomer: 'New customer?',
+    alreadyAccount: 'Already have an account?',
+    forgotPassword: 'Forgot password?',
+    signupSuccess: 'Account created! Welcome to NusaMart.',
+    loginSuccess: 'Welcome back!',
+    firstName: 'First Name',
+    lastName: 'Last Name',
+    confirmPassword: 'Confirm Password',
+    demoLogin: 'Demo Login',
+    adminLogin: 'Admin Login',
+    viewAll: 'View All',
+    deliveredTo: 'Delivered to',
+    orderDate: 'Order Date',
+    paymentMethod: 'Payment Method',
+    trackingNumber: 'Tracking Number',
+    noOrders: 'No orders yet',
+    noOrdersDesc: 'Start shopping to see your orders here',
+    copy: 'Copy',
+    copied: 'Copied!',
+    whyNusaMart: 'Why NusaMart?',
+    authenticity: 'Guaranteed Authenticity',
+    authenticityDesc: 'Every product is sourced directly from Indonesian artisans and verified for authenticity.',
+    worldwideShipping: 'Worldwide Shipping',
+    worldwideShippingDesc: 'We ship to 150+ countries with tracked international delivery.',
+    artisanSupport: 'Artisan Support',
+    artisanSupportDesc: 'Your purchase directly supports Indonesian craftspeople and their communities.',
+    securePayment: 'Secure Payment',
+    securePaymentDesc: '256-bit SSL encryption and multiple payment methods accepted.',
+    heroTitle: 'Discover the Soul of Indonesia',
+    heroSubtitle: 'Premium batik, artisanal coffee, traditional crafts, and more — brought to your doorstep from across the archipelago.',
+    exploreCatalog: 'Explore Catalog',
+    ourStory: 'Our Story',
+    islandsSourced: 'islands sourced from',
+    artisans: 'artisans partnered',
+    countriesShipped: 'countries shipped to',
+    satisfiedCustomers: 'satisfied customers',
+  },
+  id: {
+    brand: 'NusaMart',
+    tagline: 'Produk Indonesia Otentik, ke Seluruh Dunia',
+    search: 'Cari batik, kopi, rempah...',
+    home: 'Beranda',
+    products: 'Produk',
+    orders: 'Pesanan Saya',
+    account: 'Akun',
+    admin: 'Admin',
+    cart: 'Keranjang',
+    wishlist: 'Daftar Keinginan',
+    login: 'Masuk',
+    logout: 'Keluar',
+    signup: 'Daftar',
+    featured: 'Produk Unggulan',
+    newArrivals: 'Produk Baru',
+    bestsellers: 'Terlaris',
+    allProducts: 'Semua Produk',
+    categories: 'Kategori',
+    addToCart: 'Tambah ke Keranjang',
+    buyNow: 'Beli Sekarang',
+    outOfStock: 'Stok Habis',
+    reviews: 'ulasan',
+    sold: 'terjual',
+    origin: 'Asal',
+    inStock: 'Tersedia',
+    pieces: 'buah',
+    cartEmpty: 'Keranjang Anda kosong',
+    cartEmptyDesc: 'Temukan produk Indonesia yang otentik',
+    shopNow: 'Belanja Sekarang',
+    subtotal: 'Subtotal',
+    shipping: 'Ongkos Kirim',
+    tax: 'Pajak',
+    total: 'Total',
+    checkout: 'Bayar',
+    continueShopping: 'Lanjut Belanja',
+    orderSummary: 'Ringkasan Pesanan',
+    paymentInfo: 'Informasi Pembayaran',
+    shippingAddress: 'Alamat Pengiriman',
+    placeOrder: 'Pesan Sekarang',
+    orderSuccess: 'Pesanan berhasil dibuat!',
+    orderSuccessDesc: 'Terima kasih atas pembelian Anda. Email konfirmasi akan dikirim segera.',
+    myOrders: 'Pesanan Saya',
+    trackOrder: 'Lacak Pesanan',
+    orderStatus: { Processing: 'Diproses', 'In Transit': 'Dalam Pengiriman', Delivered: 'Terkirim', Cancelled: 'Dibatalkan' },
+    profile: 'Profil',
+    settings: 'Pengaturan',
+    darkMode: 'Mode Gelap',
+    language: 'Bahasa',
+    name: 'Nama Lengkap',
+    email: 'Alamat Email',
+    password: 'Kata Sandi',
+    phone: 'Nomor Telepon',
+    address: 'Alamat',
+    save: 'Simpan Perubahan',
+    cancel: 'Batal',
+    adminPanel: 'Panel Admin',
+    dashboard: 'Dasbor',
+    inventory: 'Inventaris',
+    totalRevenue: 'Total Pendapatan',
+    totalOrders: 'Total Pesanan',
+    activeProducts: 'Produk Aktif',
+    totalCustomers: 'Total Pelanggan',
+    recentOrders: 'Pesanan Terbaru',
+    quickStats: 'Statistik Cepat',
+    editProduct: 'Edit Produk',
+    addProduct: 'Tambah Produk',
+    deleteProduct: 'Hapus Produk',
+    stock: 'Stok',
+    price: 'Harga',
+    category: 'Kategori',
+    status: 'Status',
+    actions: 'Aksi',
+    filter: 'Filter',
+    sortBy: 'Urutkan',
+    priceAsc: 'Harga: Rendah ke Tinggi',
+    priceDesc: 'Harga: Tinggi ke Rendah',
+    rating: 'Rating',
+    newest: 'Terbaru',
+    popular: 'Terpopuler',
+    off: '% DISKON',
+    free: 'Gratis',
+    freeShipping: 'Gratis Ongkir',
+    freeShippingOver: 'Gratis ongkir untuk pesanan di atas $75',
+    estimatedDelivery: 'Estimasi Pengiriman',
+    days: 'hari',
+    removeFromCart: 'Hapus',
+    quantity: 'Jumlah',
+    productDetails: 'Detail Produk',
+    description: 'Deskripsi',
+    specifications: 'Spesifikasi',
+    customerReviews: 'Ulasan Pelanggan',
+    writeReview: 'Tulis Ulasan',
+    relatedProducts: 'Produk Terkait',
+    addedToCart: 'Ditambahkan ke keranjang!',
+    addedToWishlist: 'Ditambahkan ke daftar keinginan!',
+    greeting: 'Selamat datang',
+    welcomeBack: 'Selamat datang kembali',
+    newCustomer: 'Pelanggan baru?',
+    alreadyAccount: 'Sudah punya akun?',
+    forgotPassword: 'Lupa kata sandi?',
+    signupSuccess: 'Akun berhasil dibuat! Selamat datang di NusaMart.',
+    loginSuccess: 'Selamat datang kembali!',
+    firstName: 'Nama Depan',
+    lastName: 'Nama Belakang',
+    confirmPassword: 'Konfirmasi Kata Sandi',
+    demoLogin: 'Login Demo',
+    adminLogin: 'Login Admin',
+    viewAll: 'Lihat Semua',
+    deliveredTo: 'Dikirim ke',
+    orderDate: 'Tanggal Pesanan',
+    paymentMethod: 'Metode Pembayaran',
+    trackingNumber: 'Nomor Lacak',
+    noOrders: 'Belum ada pesanan',
+    noOrdersDesc: 'Mulai belanja untuk melihat pesanan Anda di sini',
+    copy: 'Salin',
+    copied: 'Tersalin!',
+    whyNusaMart: 'Mengapa NusaMart?',
+    authenticity: 'Keaslian Terjamin',
+    authenticityDesc: 'Setiap produk bersumber langsung dari pengrajin Indonesia dan diverifikasi keasliannya.',
+    worldwideShipping: 'Pengiriman ke Seluruh Dunia',
+    worldwideShippingDesc: 'Kami mengirim ke 150+ negara dengan pengiriman internasional yang dapat dilacak.',
+    artisanSupport: 'Mendukung Pengrajin',
+    artisanSupportDesc: 'Pembelian Anda langsung mendukung pengrajin Indonesia dan komunitas mereka.',
+    securePayment: 'Pembayaran Aman',
+    securePaymentDesc: 'Enkripsi SSL 256-bit dan berbagai metode pembayaran diterima.',
+    heroTitle: 'Temukan Jiwa Indonesia',
+    heroSubtitle: 'Batik premium, kopi artisan, kerajinan tradisional, dan lainnya — diantarkan ke pintu Anda dari seluruh kepulauan.',
+    exploreCatalog: 'Jelajahi Katalog',
+    ourStory: 'Cerita Kami',
+    islandsSourced: 'pulau yang bersumber',
+    artisans: 'pengrajin bermitra',
+    countriesShipped: 'negara pengiriman',
+    satisfiedCustomers: 'pelanggan puas',
+  }
+};
+
+// ============================================================
+// CONTEXTS
+// ============================================================
+const AppContext = createContext(null);
+
+function useApp() { return useContext(AppContext); }
+
+// ============================================================
+// UTILITY FUNCTIONS
+// ============================================================
+const fmt = (price) => `$${price.toFixed(2)}`;
+const discountPct = (orig, curr) => orig ? Math.round((1 - curr/orig)*100) : 0;
+
+function StarRating({ rating, size = 14 }) {
+  return h('span', { style: { fontSize: size, letterSpacing: '2px' } },
+    Array.from({ length: 5 }, (_, i) =>
+      h('span', { key: i, className: 'star' }, i < Math.floor(rating) ? '★' : i < rating ? '⯨' : '☆')
+    )
+  );
+}
+
+function Toast({ message, type = 'default' }) {
+  const colors = { default: '#1A1A18', success: '#1A8C5B', error: '#C23208' };
+  return h('div', {
+    className: 'toast',
+    style: { background: colors[type] || colors.default }
+  }, message);
+}
+
+function Spinner({ size = 20 }) {
+  return h('div', {
+    style: {
+      width: size, height: size,
+      border: `2px solid var(--border)`,
+      borderTopColor: 'var(--brand)',
+      borderRadius: '50%',
+      animation: 'spin 0.7s linear infinite'
+    }
+  });
+}
+
+function Badge({ children, color = 'brand' }) {
+  const colors = {
+    brand: 'background: var(--brand-light); color: var(--brand);',
+    success: 'background: var(--success-bg); color: var(--success);',
+    warning: 'background: #FEF3E2; color: #B45309;',
+    error: 'background: #FEE2E2; color: #DC2626;',
+    gray: 'background: var(--surface-2); color: var(--text-2);',
+  };
+  return h('span', {
+    style: `display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;${colors[color]}`
+  }, children);
+}
+
+// ============================================================
+// APP PROVIDER
+// ============================================================
+function AppProvider({ children }) {
+  const [darkMode, setDarkMode] = useState(false);
+  const [lang, setLang] = useState('en');
+  const [page, setPage] = useState('home');
+  const [user, setUser] = useState(null);
+  const [cart, setCart] = useState([]);
+  const [wishlist, setWishlist] = useState([]);
+  const [orders, setOrders] = useState(ORDERS_DATA);
+  const [products, setProducts] = useState(PRODUCTS_DATA);
+  const [toast, setToast] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [adminSection, setAdminSection] = useState('dashboard');
+  const t = translations[lang];
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
+  const showToast = useCallback((msg, type = 'default') => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 3000);
+  }, []);
+
+  const addToCart = useCallback((product, qty = 1) => {
+    setCart(prev => {
+      const existing = prev.find(i => i.id === product.id);
+      if (existing) return prev.map(i => i.id === product.id ? { ...i, qty: i.qty + qty } : i);
+      return [...prev, { ...product, qty }];
+    });
+    showToast(t.addedToCart, 'success');
+  }, [t, showToast]);
+
+  const removeFromCart = useCallback((id) => {
+    setCart(prev => prev.filter(i => i.id !== id));
+  }, []);
+
+  const updateCartQty = useCallback((id, qty) => {
+    if (qty < 1) return;
+    setCart(prev => prev.map(i => i.id === id ? { ...i, qty } : i));
+  }, []);
+
+  const toggleWishlist = useCallback((product) => {
+    setWishlist(prev => {
+      const exists = prev.find(i => i.id === product.id);
+      if (exists) return prev.filter(i => i.id !== product.id);
+      showToast(t.addedToWishlist, 'success');
+      return [...prev, product];
+    });
+  }, [t, showToast]);
+
+  const login = useCallback((email, password, isAdmin = false) => {
+    const u = isAdmin
+      ? { id: 'admin', name: 'Admin NusaMart', email: 'admin@nusaMART.com', role: 'admin', avatar: '👑' }
+      : { id: 'user1', name: 'Alex Johnson', email, role: 'customer', avatar: '😊' };
+    setUser(u);
+    showToast(t.loginSuccess, 'success');
+    setPage(isAdmin ? 'admin' : 'home');
+  }, [t, showToast]);
+
+  const logout = useCallback(() => {
+    setUser(null);
+    setPage('home');
+  }, []);
+
+  const placeOrder = useCallback((orderDetails) => {
+    const newOrder = {
+      id: `NM-2024-${String(orders.length + 1).padStart(3, '0')}`,
+      userId: user?.id,
+      date: new Date().toISOString().split('T')[0],
+      status: 'Processing',
+      total: cart.reduce((s, i) => s + i.price * i.qty, 0) * 1.1,
+      items: cart.map(i => ({ productId: i.id, qty: i.qty })),
+      tracking: null,
+      ...orderDetails,
+    };
+    setOrders(prev => [newOrder, ...prev]);
+    setCart([]);
+    return newOrder;
+  }, [cart, orders, user]);
+
+  const cartCount = cart.reduce((s, i) => s + i.qty, 0);
+  const cartTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  return h(AppContext.Provider, {
+    value: {
+      darkMode, setDarkMode, lang, setLang, page, setPage,
+      user, login, logout,
+      cart, addToCart, removeFromCart, updateCartQty, cartCount, cartTotal,
+      wishlist, toggleWishlist,
+      orders, placeOrder,
+      products, setProducts,
+      toast, showToast,
+      selectedProduct, setSelectedProduct,
+      adminSection, setAdminSection,
+      t,
+    }
+  }, children);
+}
+
+// ============================================================
+// HEADER COMPONENT
+// ============================================================
+function Header() {
+  const { t, darkMode, setDarkMode, lang, setLang, page, setPage, user, logout, cartCount, cart } = useApp();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showCart, setShowCart] = useState(false);
+
+  return h('header', {
+    style: {
+      position: 'sticky', top: 0, zIndex: 100,
+      background: darkMode ? 'rgba(20,20,18,0.95)' : 'rgba(255,255,255,0.95)',
+      backdropFilter: 'blur(12px)',
+      borderBottom: '1px solid var(--border)',
+    }
+  },
+    // Top bar
+    h('div', {
+      style: {
+        display: 'flex', alignItems: 'center', gap: 16,
+        padding: '12px 24px', maxWidth: 1280, margin: '0 auto',
+      }
+    },
+      // Logo
+      h('button', {
+        onClick: () => setPage('home'),
+        style: { background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }
+      },
+        h('div', {
+          style: {
+            width: 36, height: 36, borderRadius: 8,
+            background: 'linear-gradient(135deg, var(--brand) 0%, var(--gold) 100%)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 18, fontWeight: 800, color: 'white',
+          }
+        }, '🏝'),
+        h('span', {
+          className: 'brand-font',
+          style: { fontSize: 22, fontWeight: 700, color: 'var(--brand)', letterSpacing: '-0.5px' }
+        }, t.brand)
+      ),
+
+      // Search bar
+      h('div', { style: { flex: 1, maxWidth: 600, position: 'relative' } },
+        h('input', {
+          className: 'input',
+          placeholder: t.search,
+          value: searchQuery,
+          onChange: e => setSearchQuery(e.target.value),
+          onKeyDown: e => { if (e.key === 'Enter' && searchQuery) setPage('products'); },
+          style: { paddingLeft: 40, paddingRight: 14, borderRadius: 24 }
+        }),
+        h('span', {
+          style: { position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', fontSize: 16, color: 'var(--text-3)' }
+        }, '🔍')
+      ),
+
+      // Right actions
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 } },
+        // Language toggle
+        h('button', {
+          className: 'btn-ghost',
+          onClick: () => setLang(l => l === 'en' ? 'id' : 'en'),
+          style: { fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }
+        }, lang === 'en' ? '🇺🇸 EN' : '🇮🇩 ID'),
+
+        // Dark mode
+        h('button', {
+          className: 'btn-ghost',
+          onClick: () => setDarkMode(d => !d),
+          style: { fontSize: 18 }
+        }, darkMode ? '☀️' : '🌙'),
+
+        // Wishlist
+        h('button', {
+          className: 'btn-ghost',
+          onClick: () => setPage(user ? 'wishlist' : 'auth'),
+          style: { fontSize: 18 }
+        }, '♡'),
+
+        // Cart button
+        h('button', {
+          className: 'btn-ghost',
+          onClick: () => setPage('cart'),
+          style: { position: 'relative', fontSize: 18 }
+        },
+          '🛒',
+          cartCount > 0 && h('span', { className: 'badge' }, cartCount)
+        ),
+
+        // User
+        user ? h('div', { style: { position: 'relative' } },
+          h('button', {
+            className: 'btn-ghost',
+            onClick: () => setShowUserMenu(m => !m),
+            style: { display: 'flex', alignItems: 'center', gap: 6, fontWeight: 500, fontSize: 14 }
+          },
+            h('span', { style: { fontSize: 22 } }, user.avatar),
+            user.name.split(' ')[0]
+          ),
+          showUserMenu && h('div', {
+            className: 'dropdown',
+            style: { position: 'absolute', right: 0, top: '110%', width: 200, zIndex: 200 }
+          },
+            h('div', { style: { padding: '12px 16px', borderBottom: '1px solid var(--border)' } },
+              h('div', { style: { fontWeight: 600, fontSize: 14 } }, user.name),
+              h('div', { style: { fontSize: 12, color: 'var(--text-3)' } }, user.email)
+            ),
+            [
+              { icon: '👤', label: t.profile, action: () => { setPage('account'); setShowUserMenu(false); } },
+              { icon: '📦', label: t.orders, action: () => { setPage('orders'); setShowUserMenu(false); } },
+              user.role === 'admin' && { icon: '⚙️', label: t.adminPanel, action: () => { setPage('admin'); setShowUserMenu(false); } },
+              { icon: '🚪', label: t.logout, action: () => { logout(); setShowUserMenu(false); } },
+            ].filter(Boolean).map(item => h('button', {
+              key: item.label,
+              onClick: item.action,
+              className: 'btn-ghost',
+              style: { width: '100%', textAlign: 'left', borderRadius: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', fontSize: 14 }
+            }, h('span', null, item.icon), item.label))
+          )
+        ) : h('button', {
+          className: 'btn-primary',
+          onClick: () => setPage('auth'),
+          style: { padding: '8px 18px', fontSize: 14 }
+        }, t.login)
+      )
+    ),
+
+    // Navigation
+    h('nav', {
+      style: {
+        display: 'flex', gap: 4, padding: '0 24px 8px',
+        maxWidth: 1280, margin: '0 auto',
+        borderTop: '1px solid var(--border)',
+      }
+    },
+      [
+        { key: 'home', label: t.home, icon: '🏠' },
+        { key: 'products', label: t.products, icon: '🛍️' },
+        { key: 'orders', label: t.orders, icon: '📦', auth: true },
+        user?.role === 'admin' && { key: 'admin', label: t.adminPanel, icon: '⚙️' },
+      ].filter(Boolean).map(item => !item.auth || user ? h('button', {
+        key: item.key,
+        className: 'btn-ghost',
+        onClick: () => setPage(item.key),
+        style: {
+          fontSize: 13, fontWeight: page === item.key ? 600 : 400,
+          color: page === item.key ? 'var(--brand)' : 'var(--text-2)',
+          borderBottom: page === item.key ? '2px solid var(--brand)' : '2px solid transparent',
+          borderRadius: 0, padding: '6px 12px',
+        }
+      }, `${item.icon} ${item.label}`) : null)
+    )
+  );
+}
+
+// ============================================================
+// HOME PAGE
+// ============================================================
+function HomePage() {
+  const { t, setPage, products, addToCart, setSelectedProduct, wishlist, toggleWishlist } = useApp();
+  const featured = products.filter(p => p.featured);
+  const newArrivals = products.filter(p => p.new);
+  const bestsellers = [...products].sort((a,b) => b.sold - a.sold).slice(0, 4);
+
+  return h('div', null,
+    // Hero Section
+    h('section', {
+      style: {
+        background: 'linear-gradient(135deg, #1A1209 0%, #2D1A08 50%, #1A1A18 100%)',
+        padding: '80px 24px',
+        textAlign: 'center',
+        position: 'relative',
+        overflow: 'hidden',
+      }
+    },
+      h('div', {
+        style: {
+          position: 'absolute', inset: 0,
+          backgroundImage: 'radial-gradient(ellipse at 20% 50%, rgba(232,64,12,0.2) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(245,166,35,0.15) 0%, transparent 50%)',
+          pointerEvents: 'none',
+        }
+      }),
+      h('div', { style: { position: 'relative', maxWidth: 700, margin: '0 auto' } },
+        h('div', {
+          style: {
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: 'rgba(232,64,12,0.2)', color: '#F5A623',
+            padding: '6px 16px', borderRadius: 20, fontSize: 13, fontWeight: 600,
+            border: '1px solid rgba(245,166,35,0.3)', marginBottom: 24,
+          }
+        }, '🇮🇩 ', t.tagline),
+
+        h('h1', {
+          className: 'brand-font',
+          style: { fontSize: 52, fontWeight: 700, color: 'white', lineHeight: 1.15, marginBottom: 20 }
+        }, t.heroTitle),
+
+        h('p', {
+          style: { fontSize: 18, color: '#B8B5AE', lineHeight: 1.7, marginBottom: 36, maxWidth: 560, margin: '0 auto 36px' }
+        }, t.heroSubtitle),
+
+        h('div', { style: { display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' } },
+          h('button', {
+            className: 'btn-primary',
+            onClick: () => setPage('products'),
+            style: { padding: '14px 32px', fontSize: 16, borderRadius: 12 }
+          }, `🛍️ ${t.exploreCatalog}`),
+          h('button', {
+            className: 'btn-secondary',
+            style: { padding: '14px 32px', fontSize: 16, borderRadius: 12, background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: 'white' }
+          }, t.ourStory)
+        ),
+
+        // Stats
+        h('div', {
+          style: { display: 'flex', gap: 32, justifyContent: 'center', marginTop: 60, flexWrap: 'wrap' }
+        },
+          [
+            ['17', t.islandsSourced],
+            ['340+', t.artisans],
+            ['150+', t.countriesShipped],
+            ['28K+', t.satisfiedCustomers],
+          ].map(([val, label]) => h('div', { key: label, style: { textAlign: 'center' } },
+            h('div', { className: 'brand-font', style: { fontSize: 28, fontWeight: 700, color: '#F5A623' } }, val),
+            h('div', { style: { fontSize: 12, color: '#7A7870', marginTop: 2 } }, label)
+          ))
+        )
+      )
+    ),
+
+    // Category Pills
+    h('section', { style: { padding: '32px 24px', maxWidth: 1280, margin: '0 auto' } },
+      h('div', { className: 'scroll-x', style: { display: 'flex', gap: 10 } },
+        CATEGORIES.slice(1).map(cat => {
+          const icons = { Fashion: '👗', 'Food & Beverage': '🍵', Jewelry: '💎', 'Art & Crafts': '🎨', 'Home Decor': '🏡' };
+          return h('button', {
+            key: cat,
+            onClick: () => setPage('products'),
+            style: {
+              flexShrink: 0, padding: '10px 20px',
+              background: 'var(--surface-2)', border: '1px solid var(--border)',
+              borderRadius: 24, cursor: 'pointer',
+              fontSize: 13, fontWeight: 500, color: 'var(--text-2)',
+              transition: 'all 0.2s',
+              display: 'flex', alignItems: 'center', gap: 6,
+            },
+            onMouseEnter: e => { e.target.style.borderColor = 'var(--brand)'; e.target.style.color = 'var(--brand)'; },
+            onMouseLeave: e => { e.target.style.borderColor = 'var(--border)'; e.target.style.color = 'var(--text-2)'; }
+          }, `${icons[cat]} ${cat}`);
+        })
+      )
+    ),
+
+    // Featured Products
+    h(ProductSection, { title: t.featured, products: featured, addToCart, setSelectedProduct, wishlist, toggleWishlist }),
+
+    // Trust badges
+    h('section', {
+      style: {
+        background: 'var(--surface-2)',
+        padding: '48px 24px',
+        margin: '0',
+      }
+    },
+      h('div', { style: { maxWidth: 1280, margin: '0 auto' } },
+        h('h2', { className: 'brand-font', style: { fontSize: 28, fontWeight: 700, marginBottom: 32, textAlign: 'center' } }, t.whyNusaMart),
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 24 } },
+          [
+            { icon: '✅', title: t.authenticity, desc: t.authenticityDesc },
+            { icon: '🌏', title: t.worldwideShipping, desc: t.worldwideShippingDesc },
+            { icon: '🤝', title: t.artisanSupport, desc: t.artisanSupportDesc },
+            { icon: '🔒', title: t.securePayment, desc: t.securePaymentDesc },
+          ].map(item => h('div', {
+            key: item.title, className: 'card slide-up',
+            style: { padding: 24, textAlign: 'center' }
+          },
+            h('div', { style: { fontSize: 36, marginBottom: 12 } }, item.icon),
+            h('h3', { style: { fontSize: 16, fontWeight: 600, marginBottom: 8 } }, item.title),
+            h('p', { style: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6 } }, item.desc)
+          ))
+        )
+      )
+    ),
+
+    // Best sellers
+    h(ProductSection, { title: t.bestsellers, products: bestsellers, addToCart, setSelectedProduct, wishlist, toggleWishlist }),
+
+    // New Arrivals
+    h(ProductSection, { title: t.newArrivals, products: newArrivals, addToCart, setSelectedProduct, wishlist, toggleWishlist })
+  );
+}
+
+function ProductSection({ title, products, addToCart, setSelectedProduct, wishlist, toggleWishlist }) {
+  const { setPage } = useApp();
+  return h('section', { style: { padding: '40px 24px', maxWidth: 1280, margin: '0 auto' } },
+    h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 } },
+      h('h2', { className: 'brand-font', style: { fontSize: 26, fontWeight: 700 } }, title),
+      h('button', {
+        className: 'btn-ghost',
+        onClick: () => setPage('products'),
+        style: { color: 'var(--brand)', fontWeight: 600, fontSize: 14 }
+      }, 'View All →')
+    ),
+    h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 20 } },
+      products.map(p => h(ProductCard, { key: p.id, product: p, addToCart, setSelectedProduct, wishlist, toggleWishlist }))
+    )
+  );
+}
+
+// ============================================================
+// PRODUCT CARD
+// ============================================================
+function ProductCard({ product: p, addToCart, setSelectedProduct, wishlist, toggleWishlist }) {
+  const { t, setPage } = useApp();
+  const inWishlist = wishlist.find(w => w.id === p.id);
+  const discount = discountPct(p.originalPrice, p.price);
+
+  return h('div', {
+    className: 'product-card card',
+    style: { overflow: 'hidden', cursor: 'pointer' },
+    onClick: () => { setSelectedProduct(p); setPage('product'); }
+  },
+    // Image area
+    h('div', {
+      style: { height: 200, position: 'relative', overflow: 'hidden', background: 'var(--surface-2)' }
+    },
+      h('img', {
+        src: p.images[0],
+        alt: p.name,
+        onError: e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; },
+        style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
+      }),
+      h('div', {
+        style: { display: 'none', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', fontSize: 64, position: 'absolute', inset: 0, background: 'var(--surface-2)' }
+      }, '🖼️'),
+      // Badges
+      h('div', { style: { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4 } },
+        discount > 0 && h('span', {
+          style: {
+            background: 'var(--brand)', color: 'white',
+            padding: '3px 8px', borderRadius: 4, fontSize: 11, fontWeight: 700
+          }
+        }, `-${discount}${t.off}`),
+        p.new && h('span', {
+          style: {
+            background: '#1A8C5B', color: 'white',
+            padding: '3px 8px', borderRadius: 4, fontSize: 11, fontWeight: 700
+          }
+        }, 'NEW')
+      ),
+      // Wishlist btn
+      h('button', {
+        onClick: e => { e.stopPropagation(); toggleWishlist(p); },
+        style: {
+          position: 'absolute', top: 10, right: 10,
+          background: 'rgba(255,255,255,0.9)', border: 'none',
+          borderRadius: '50%', width: 32, height: 32,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          cursor: 'pointer', fontSize: 16,
+          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+          transition: 'transform 0.2s',
+        },
+        onMouseEnter: e => e.currentTarget.style.transform = 'scale(1.1)',
+        onMouseLeave: e => e.currentTarget.style.transform = 'scale(1)',
+      }, inWishlist ? '❤️' : '🤍')
+    ),
+
+    // Content
+    h('div', { style: { padding: '14px 16px' } },
+      h('div', { style: { fontSize: 11, color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 } }, p.category),
+      h('h3', { style: { fontSize: 14, fontWeight: 600, lineHeight: 1.4, marginBottom: 8, color: 'var(--text)' } }, p.name),
+
+      // Rating
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 } },
+        h(StarRating, { rating: p.rating }),
+        h('span', { style: { fontSize: 12, color: 'var(--text-3)' } }, `${p.rating} (${p.reviews})`),
+        h('span', { style: { fontSize: 12, color: 'var(--text-3)' } }, `· ${p.sold.toLocaleString()} ${t.sold}`)
+      ),
+
+      // Price
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 } },
+        h('span', { style: { fontSize: 18, fontWeight: 700, color: 'var(--brand)' } }, fmt(p.price)),
+        p.originalPrice && h('span', { style: { fontSize: 13, color: 'var(--text-3)', textDecoration: 'line-through' } }, fmt(p.originalPrice))
+      ),
+
+      // Add to cart
+      h('button', {
+        className: 'btn-primary',
+        onClick: e => { e.stopPropagation(); addToCart(p); },
+        disabled: p.stock === 0,
+        style: { width: '100%', padding: '9px', borderRadius: 8, opacity: p.stock === 0 ? 0.5 : 1 }
+      }, p.stock === 0 ? t.outOfStock : `+ ${t.addToCart}`)
+    )
+  );
+}
+
+// ============================================================
+// PRODUCTS PAGE
+// ============================================================
+function ProductsPage() {
+  const { t, products, addToCart, setSelectedProduct, setPage, wishlist, toggleWishlist } = useApp();
+  const [category, setCategory] = useState('All');
+  const [sort, setSort] = useState('popular');
+  const [search, setSearch] = useState('');
+  const [minPrice, setMinPrice] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(500);
+
+  const filtered = useMemo(() => {
+    let result = products.filter(p =>
+      (category === 'All' || p.category === category) &&
+      p.price >= minPrice && p.price <= maxPrice &&
+      (search === '' || p.name.toLowerCase().includes(search.toLowerCase()) ||
+       p.category.toLowerCase().includes(search.toLowerCase()))
+    );
+    if (sort === 'popular') result.sort((a, b) => b.sold - a.sold);
+    else if (sort === 'priceAsc') result.sort((a, b) => a.price - b.price);
+    else if (sort === 'priceDesc') result.sort((a, b) => b.price - a.price);
+    else if (sort === 'rating') result.sort((a, b) => b.rating - a.rating);
+    else if (sort === 'newest') result.sort((a, b) => (b.new ? 1 : 0) - (a.new ? 1 : 0));
+    return result;
+  }, [products, category, sort, search, minPrice, maxPrice]);
+
+  return h('div', { style: { maxWidth: 1280, margin: '0 auto', padding: '24px' } },
+    h('div', { style: { display: 'flex', gap: 24 } },
+      // Sidebar
+      h('aside', { style: { width: 220, flexShrink: 0 } },
+        h('div', { className: 'card', style: { padding: 20, position: 'sticky', top: 80 } },
+          h('h3', { style: { fontSize: 14, fontWeight: 600, marginBottom: 16 } }, t.categories),
+          h('div', { style: { display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 24 } },
+            CATEGORIES.map(cat => h('button', {
+              key: cat,
+              className: 'btn-ghost',
+              onClick: () => setCategory(cat),
+              style: {
+                textAlign: 'left', borderRadius: 6, padding: '7px 10px', fontSize: 13,
+                fontWeight: category === cat ? 600 : 400,
+                background: category === cat ? 'var(--brand-light)' : 'transparent',
+                color: category === cat ? 'var(--brand)' : 'var(--text-2)',
+              }
+            }, cat === 'All' ? `🌏 ${cat}` : cat))
+          ),
+
+          h('hr', { style: { marginBottom: 16 } }),
+          h('h3', { style: { fontSize: 14, fontWeight: 600, marginBottom: 12 } }, 'Price Range'),
+          h('div', { style: { fontSize: 13, color: 'var(--text-2)', marginBottom: 8 } }, `$${minPrice} – $${maxPrice}`),
+          h('input', {
+            type: 'range', min: 0, max: 500, value: maxPrice,
+            onChange: e => setMaxPrice(Number(e.target.value)),
+            style: { width: '100%', accentColor: 'var(--brand)' }
+          }),
+
+          h('hr', { style: { margin: '16px 0' } }),
+          h('h3', { style: { fontSize: 14, fontWeight: 600, marginBottom: 12 } }, t.sortBy),
+          h('select', {
+            value: sort, onChange: e => setSort(e.target.value),
+            className: 'input', style: { fontSize: 13 }
+          },
+            [
+              { v: 'popular', l: t.popular },
+              { v: 'priceAsc', l: t.priceAsc },
+              { v: 'priceDesc', l: t.priceDesc },
+              { v: 'rating', l: t.rating },
+              { v: 'newest', l: t.newest },
+            ].map(({ v, l }) => h('option', { key: v, value: v }, l))
+          )
+        )
+      ),
+
+      // Main content
+      h('main', { style: { flex: 1 } },
+        // Search + results count
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 } },
+          h('input', {
+            className: 'input',
+            placeholder: t.search,
+            value: search,
+            onChange: e => setSearch(e.target.value),
+            style: { flex: 1 }
+          }),
+          h('span', { style: { fontSize: 13, color: 'var(--text-3)', whiteSpace: 'nowrap' } },
+            `${filtered.length} products`)
+        ),
+
+        filtered.length === 0
+          ? h('div', { style: { textAlign: 'center', padding: 60, color: 'var(--text-3)' } },
+              h('div', { style: { fontSize: 48, marginBottom: 12 } }, '🔍'),
+              h('p', { style: { fontSize: 16 } }, 'No products found')
+            )
+          : h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 18 } },
+              filtered.map(p => h(ProductCard, { key: p.id, product: p, addToCart, setSelectedProduct, wishlist, toggleWishlist }))
+            )
+      )
+    )
+  );
+}
+
+// ============================================================
+// PRODUCT DETAIL PAGE
+// ============================================================
+function ProductPage() {
+  const { t, selectedProduct: p, addToCart, setPage, wishlist, toggleWishlist, products, setSelectedProduct } = useApp();
+  const [qty, setQty] = useState(1);
+  const [activeTab, setActiveTab] = useState('description');
+  if (!p) { setPage('products'); return null; }
+
+  const discount = discountPct(p.originalPrice, p.price);
+  const related = products.filter(prod => prod.category === p.category && prod.id !== p.id).slice(0, 4);
+  const inWishlist = wishlist.find(w => w.id === p.id);
+
+  const SAMPLE_REVIEWS = [
+    { name: 'Sarah K.', rating: 5, date: '2 weeks ago', text: 'Absolutely beautiful craftsmanship! Arrived well-packaged and exactly as described. The colors are even more vibrant in person.' },
+    { name: 'Marcus T.', rating: 4, date: '1 month ago', text: 'Great quality product. Shipping took about 2 weeks to reach the UK which is expected. Would definitely order again.' },
+    { name: 'Yuki M.', rating: 5, date: '3 months ago', text: 'Perfect gift! My family loved it. The authenticity certificate was a great touch. NusaMart is my go-to for Indonesian products.' },
+  ];
+
+  return h('div', { style: { maxWidth: 1280, margin: '0 auto', padding: '24px' } },
+    // Breadcrumb
+    h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-3)', marginBottom: 24 } },
+      h('button', { className: 'btn-ghost', onClick: () => setPage('home'), style: { padding: 0, fontSize: 13 } }, t.home),
+      h('span', null, '/'),
+      h('button', { className: 'btn-ghost', onClick: () => setPage('products'), style: { padding: 0, fontSize: 13 } }, t.products),
+      h('span', null, '/'),
+      h('span', { style: { color: 'var(--text)' } }, p.name)
+    ),
+
+    h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, marginBottom: 48 } },
+      // Image
+      h('div', null,
+        h('div', {
+          style: { height: 420, borderRadius: 16, overflow: 'hidden', background: 'var(--surface-2)', border: '1px solid var(--border)', position: 'relative' }
+        },
+          h('img', {
+            src: p.images[0],
+            alt: p.name,
+            onError: e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; },
+            style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
+          }),
+          h('div', {
+            style: { display: 'none', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', fontSize: 120, position: 'absolute', inset: 0, background: 'var(--surface-2)' }
+          }, '🖼️')
+        ),
+        p.tags && h('div', { style: { display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' } },
+          p.tags.map(tag => h('span', { key: tag, className: 'chip' }, tag))
+        )
+      ),
+
+      // Details
+      h('div', null,
+        h('div', { style: { fontSize: 12, color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 8 } }, p.category),
+        h('h1', { style: { fontSize: 28, fontWeight: 700, lineHeight: 1.3, marginBottom: 12 } }, p.name),
+
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 } },
+          h(StarRating, { rating: p.rating, size: 18 }),
+          h('span', { style: { fontWeight: 600 } }, p.rating),
+          h('span', { style: { color: 'var(--text-3)', fontSize: 13 } }, `(${p.reviews} ${t.reviews})`),
+          h('span', { style: { color: 'var(--text-3)', fontSize: 13 } }, `· ${p.sold.toLocaleString()} ${t.sold}`)
+        ),
+
+        // Price
+        h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 20 } },
+          h('span', { style: { fontSize: 36, fontWeight: 800, color: 'var(--brand)' } }, fmt(p.price)),
+          p.originalPrice && h('span', { style: { fontSize: 18, color: 'var(--text-3)', textDecoration: 'line-through' } }, fmt(p.originalPrice)),
+          discount > 0 && h('span', {
+            style: { background: 'var(--brand)', color: 'white', padding: '4px 10px', borderRadius: 6, fontSize: 13, fontWeight: 700 }
+          }, `-${discount}${t.off}`)
+        ),
+
+        // Stock info
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20, fontSize: 13 } },
+          h('span', { style: { color: p.stock > 0 ? 'var(--success)' : 'var(--brand)', fontWeight: 600 } },
+            p.stock > 0 ? `✓ ${t.inStock} – ${p.stock} ${t.pieces}` : `✗ ${t.outOfStock}`),
+          h('span', { style: { color: 'var(--text-3)' } }, `· ${t.origin}: ${p.origin}`)
+        ),
+
+        // Shipping note
+        h('div', {
+          style: {
+            background: 'var(--surface-2)', border: '1px solid var(--border)',
+            borderRadius: 8, padding: '10px 14px', marginBottom: 20,
+            fontSize: 13, color: 'var(--text-2)', display: 'flex', gap: 8, alignItems: 'center',
+          }
+        },
+          '🚚',
+          h('span', null,
+            h('strong', null, t.freeShipping), ` on this order · `,
+            t.estimatedDelivery, ` 7-14 ${t.days}`
+          )
+        ),
+
+        // Quantity + Add to Cart
+        h('div', { style: { display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 } },
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+            h('button', { className: 'qty-btn', onClick: () => setQty(q => Math.max(1, q-1)) }, '−'),
+            h('span', { style: { width: 40, textAlign: 'center', fontWeight: 600 } }, qty),
+            h('button', { className: 'qty-btn', onClick: () => setQty(q => Math.min(p.stock, q+1)) }, '+')
+          ),
+          h('button', {
+            className: 'btn-primary',
+            onClick: () => addToCart(p, qty),
+            style: { flex: 1, padding: '12px', fontSize: 15 }
+          }, `🛒 ${t.addToCart}`),
+          h('button', {
+            onClick: () => toggleWishlist(p),
+            style: {
+              width: 48, height: 48, borderRadius: 8,
+              background: 'var(--surface-2)', border: '1px solid var(--border)',
+              cursor: 'pointer', fontSize: 20,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }
+          }, inWishlist ? '❤️' : '🤍')
+        ),
+      )
+    ),
+
+    // Tabs
+    h('div', null,
+      h('div', { style: { display: 'flex', gap: 0, borderBottom: '1px solid var(--border)', marginBottom: 24 } },
+        [t.description, t.specifications, t.customerReviews].map((tab, i) => {
+          const keys = ['description', 'specifications', 'reviews'];
+          return h('button', {
+            key: keys[i],
+            className: 'btn-ghost',
+            onClick: () => setActiveTab(keys[i]),
+            style: {
+              borderRadius: 0, padding: '12px 20px',
+              fontWeight: activeTab === keys[i] ? 600 : 400,
+              color: activeTab === keys[i] ? 'var(--brand)' : 'var(--text-2)',
+              borderBottom: `2px solid ${activeTab === keys[i] ? 'var(--brand)' : 'transparent'}`,
+            }
+          }, tab);
+        })
+      ),
+
+      activeTab === 'description' && h('p', { style: { lineHeight: 1.8, color: 'var(--text-2)', maxWidth: 700 } }, p.description),
+
+      activeTab === 'specifications' && h('table', { style: { maxWidth: 600 } },
+        h('tbody', null,
+          [
+            ['SKU', p.sku],
+            [t.origin, p.origin],
+            [t.category, p.category],
+            ['Weight', `${p.weight} kg`],
+            [t.stock, `${p.stock} ${t.pieces}`],
+            ['Tags', p.tags.join(', ')],
+          ].map(([k, v]) => h('tr', { key: k },
+            h('td', { style: { fontWeight: 500, width: 160 } }, k),
+            h('td', { style: { color: 'var(--text-2)' } }, v)
+          ))
+        )
+      ),
+
+      activeTab === 'reviews' && h('div', null,
+        // Rating summary
+        h('div', { style: { display: 'flex', gap: 32, marginBottom: 32, alignItems: 'center' } },
+          h('div', { style: { textAlign: 'center' } },
+            h('div', { className: 'brand-font', style: { fontSize: 48, fontWeight: 700, color: 'var(--brand)' } }, p.rating),
+            h(StarRating, { rating: p.rating, size: 20 }),
+            h('div', { style: { fontSize: 12, color: 'var(--text-3)', marginTop: 4 } }, `${p.reviews} ${t.reviews}`)
+          ),
+          h('div', { style: { flex: 1 } },
+            [5,4,3,2,1].map(star => h('div', { key: star, style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 } },
+              h('span', { style: { fontSize: 12, width: 12, color: 'var(--text-2)' } }, star),
+              h('div', { className: 'progress-bar', style: { flex: 1 } },
+                h('div', { className: 'progress-fill', style: { width: `${star === 5 ? 75 : star === 4 ? 18 : star === 3 ? 5 : 2}%` } })
+              )
+            ))
+          )
+        ),
+        SAMPLE_REVIEWS.map(r => h('div', {
+          key: r.name, className: 'card',
+          style: { padding: 16, marginBottom: 12 }
+        },
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 8 } },
+            h('div', null,
+              h('span', { style: { fontWeight: 600, fontSize: 14 } }, r.name),
+              h('span', { style: { color: 'var(--text-3)', fontSize: 12, marginLeft: 8 } }, r.date)
+            ),
+            h(StarRating, { rating: r.rating, size: 13 })
+          ),
+          h('p', { style: { fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6 } }, r.text)
+        ))
+      )
+    ),
+
+    // Related products
+    related.length > 0 && h('div', { style: { marginTop: 48 } },
+      h('h2', { className: 'brand-font', style: { fontSize: 22, fontWeight: 700, marginBottom: 20 } }, t.relatedProducts),
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 18 } },
+        related.map(prod => h(ProductCard, {
+          key: prod.id, product: prod, addToCart,
+          setSelectedProduct, wishlist, toggleWishlist
+        }))
+      )
+    )
+  );
+}
+
+// ============================================================
+// CART PAGE
+// ============================================================
+function CartPage() {
+  const { t, cart, removeFromCart, updateCartQty, cartTotal, setPage } = useApp();
+
+  const shipping = cartTotal >= 75 ? 0 : 8.99;
+  const tax = cartTotal * 0.08;
+  const total = cartTotal + shipping + tax;
+
+  if (cart.length === 0) return h('div', {
+    style: { textAlign: 'center', padding: '80px 24px' }
+  },
+    h('div', { style: { fontSize: 72, marginBottom: 16 } }, '🛒'),
+    h('h2', { className: 'brand-font', style: { fontSize: 24, marginBottom: 8 } }, t.cartEmpty),
+    h('p', { style: { color: 'var(--text-3)', marginBottom: 24 } }, t.cartEmptyDesc),
+    h('button', { className: 'btn-primary', onClick: () => setPage('products'), style: { padding: '12px 28px' } }, t.shopNow)
+  );
+
+  return h('div', { style: { maxWidth: 1100, margin: '0 auto', padding: '24px' } },
+    h('h1', { className: 'brand-font', style: { fontSize: 28, fontWeight: 700, marginBottom: 24 } }, `🛒 ${t.cart} (${cart.length})`),
+    h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 340px', gap: 24 } },
+      // Cart items
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 12 } },
+        cart.map(item => h('div', {
+          key: item.id, className: 'card',
+          style: { padding: 16, display: 'flex', gap: 16, alignItems: 'center' }
+        },
+          h('div', {
+            style: { width: 80, height: 80, borderRadius: 8, flexShrink: 0, overflow: 'hidden', background: 'var(--surface-2)', border: '1px solid var(--border)' }
+          },
+            h('img', {
+              src: item.images[0],
+              alt: item.name,
+              onError: e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; },
+              style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
+            }),
+            h('div', { style: { display: 'none', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', fontSize: 32 } }, '🖼️')
+          ),
+          h('div', { style: { flex: 1 } },
+            h('div', { style: { fontSize: 12, color: 'var(--text-3)', fontWeight: 600, marginBottom: 2 } }, item.category),
+            h('h3', { style: { fontSize: 15, fontWeight: 600, marginBottom: 6 } }, item.name),
+            h('div', { style: { fontSize: 16, fontWeight: 700, color: 'var(--brand)' } }, fmt(item.price))
+          ),
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+            h('button', { className: 'qty-btn', onClick: () => updateCartQty(item.id, item.qty - 1) }, '−'),
+            h('span', { style: { width: 32, textAlign: 'center', fontWeight: 600 } }, item.qty),
+            h('button', { className: 'qty-btn', onClick: () => updateCartQty(item.id, item.qty + 1) }, '+')
+          ),
+          h('div', { style: { textAlign: 'right', minWidth: 80 } },
+            h('div', { style: { fontWeight: 700, fontSize: 16 } }, fmt(item.price * item.qty)),
+            h('button', {
+              className: 'btn-ghost',
+              onClick: () => removeFromCart(item.id),
+              style: { color: 'var(--brand)', fontSize: 12, padding: '4px 0' }
+            }, t.removeFromCart)
+          )
+        ))
+      ),
+
+      // Order summary
+      h('div', { style: { position: 'sticky', top: 80, height: 'fit-content' } },
+        h('div', { className: 'card', style: { padding: 20 } },
+          h('h2', { style: { fontSize: 16, fontWeight: 700, marginBottom: 16 } }, t.orderSummary),
+          h('div', { style: { display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 } },
+            [
+              [t.subtotal, fmt(cartTotal)],
+              [t.shipping, shipping === 0 ? h('span', { style: { color: 'var(--success)' } }, t.free) : fmt(shipping)],
+              [t.tax, fmt(tax)],
+            ].map(([label, value]) => h('div', { key: label, style: { display: 'flex', justifyContent: 'space-between', fontSize: 14 } },
+              h('span', { style: { color: 'var(--text-2)' } }, label), h('span', null, value)
+            ))
+          ),
+          shipping === 0 && h('div', {
+            style: {
+              background: 'var(--success-bg)', color: 'var(--success)',
+              padding: '8px 12px', borderRadius: 6, fontSize: 12, fontWeight: 500, marginBottom: 12
+            }
+          }, `✓ ${t.freeShipping}`),
+          h('hr', { style: { margin: '12px 0' } }),
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 18, marginBottom: 16 } },
+            h('span', null, t.total), h('span', { style: { color: 'var(--brand)' } }, fmt(total))
+          ),
+          h('button', {
+            className: 'btn-primary',
+            onClick: () => setPage('checkout'),
+            style: { width: '100%', padding: '14px', fontSize: 16, borderRadius: 10 }
+          }, t.checkout),
+          h('button', {
+            className: 'btn-ghost',
+            onClick: () => setPage('products'),
+            style: { width: '100%', marginTop: 8, color: 'var(--text-2)', fontSize: 13 }
+          }, `← ${t.continueShopping}`)
+        )
+      )
+    )
+  );
+}
+
+// ============================================================
+// CHECKOUT PAGE
+// ============================================================
+function CheckoutPage() {
+  const { t, cart, cartTotal, placeOrder, setPage, user, showToast } = useApp();
+  const [step, setStep] = useState(1);
+  const [form, setForm] = useState({
+    firstName: user?.name?.split(' ')[0] || '',
+    lastName: user?.name?.split(' ')[1] || '',
+    email: user?.email || '',
+    phone: '',
+    address: '',
+    city: '',
+    country: 'United States',
+    zip: '',
+    cardNumber: '4242 4242 4242 4242',
+    cardExpiry: '12/28',
+    cardCVC: '123',
+    cardName: user?.name || '',
+  });
+  const [loading, setLoading] = useState(false);
+  const [placedOrder, setPlacedOrder] = useState(null);
+
+  const shipping = cartTotal >= 75 ? 0 : 8.99;
+  const tax = cartTotal * 0.08;
+  const total = cartTotal + shipping + tax;
+
+  const update = (key, val) => setForm(f => ({ ...f, [key]: val }));
+
+  const handlePlaceOrder = () => {
+    setLoading(true);
+    setTimeout(() => {
+      const order = placeOrder({
+        address: `${form.address}, ${form.city}, ${form.country}`,
+        paymentMethod: 'Credit Card',
+        tracking: null,
+      });
+      setPlacedOrder(order);
+      setLoading(false);
+      setStep(3);
+    }, 2000);
+  };
+
+  if (step === 3 && placedOrder) return h('div', {
+    style: { maxWidth: 600, margin: '0 auto', padding: '48px 24px', textAlign: 'center' }
+  },
+    h('div', { style: { fontSize: 80, marginBottom: 16 } }, '🎉'),
+    h('h1', { className: 'brand-font', style: { fontSize: 28, fontWeight: 700, marginBottom: 12 } }, t.orderSuccess),
+    h('p', { style: { color: 'var(--text-2)', marginBottom: 24 } }, t.orderSuccessDesc),
+    h('div', { className: 'card', style: { padding: 20, textAlign: 'left', marginBottom: 24 } },
+      h('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 8 } },
+        h('span', { style: { color: 'var(--text-3)', fontSize: 13 } }, 'Order ID'),
+        h('span', { style: { fontWeight: 700, color: 'var(--brand)' } }, placedOrder.id)
+      ),
+      h('div', { style: { display: 'flex', justifyContent: 'space-between' } },
+        h('span', { style: { color: 'var(--text-3)', fontSize: 13 } }, t.total),
+        h('span', { style: { fontWeight: 700 } }, fmt(total))
+      )
+    ),
+    h('div', { style: { display: 'flex', gap: 12, justifyContent: 'center' } },
+      h('button', { className: 'btn-primary', onClick: () => setPage('orders'), style: { padding: '12px 24px' } }, t.myOrders),
+      h('button', { className: 'btn-secondary', onClick: () => setPage('products'), style: { padding: '12px 24px' } }, t.continueShopping)
+    )
+  );
+
+  const Label = ({ label }) => h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', display: 'block', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.04em' } }, label);
+
+  return h('div', { style: { maxWidth: 1000, margin: '0 auto', padding: '24px' } },
+    // Steps indicator
+    h('div', { style: { display: 'flex', alignItems: 'center', marginBottom: 32 } },
+      [t.shippingAddress, t.paymentInfo, 'Confirm'].map((s, i) => h('div', { key: s, style: { display: 'flex', alignItems: 'center', flex: 1 } },
+        h('div', {
+          style: {
+            width: 28, height: 28, borderRadius: '50%',
+            background: step > i+1 ? 'var(--success)' : step === i+1 ? 'var(--brand)' : 'var(--surface-3)',
+            color: step > i+1 || step === i+1 ? 'white' : 'var(--text-3)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 12, fontWeight: 700, flexShrink: 0,
+          }
+        }, step > i+1 ? '✓' : i+1),
+        h('span', { style: { fontSize: 13, marginLeft: 8, fontWeight: step === i+1 ? 600 : 400, color: step === i+1 ? 'var(--text)' : 'var(--text-3)' } }, s),
+        i < 2 && h('div', { style: { flex: 1, height: 1, background: 'var(--border)', margin: '0 12px' } })
+      ))
+    ),
+
+    h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 320px', gap: 24 } },
+      h('div', null,
+        step === 1 && h('div', { className: 'card', style: { padding: 24 } },
+          h('h2', { style: { fontSize: 18, fontWeight: 700, marginBottom: 20 } }, t.shippingAddress),
+          h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 } },
+            ['firstName', 'lastName', 'email', 'phone'].map(key => h('div', { key },
+              h(Label, { label: t[key] || key }),
+              h('input', { className: 'input', value: form[key], onChange: e => update(key, e.target.value), type: key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text' })
+            ))
+          ),
+          h('div', { style: { marginTop: 14 } },
+            h(Label, { label: t.address }),
+            h('input', { className: 'input', value: form.address, onChange: e => update('address', e.target.value), placeholder: 'Street address' })
+          ),
+          h('div', { style: { display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14, marginTop: 14 } },
+            h('div', null, h(Label, { label: 'City' }), h('input', { className: 'input', value: form.city, onChange: e => update('city', e.target.value) })),
+            h('div', null, h(Label, { label: 'ZIP' }), h('input', { className: 'input', value: form.zip, onChange: e => update('zip', e.target.value) })),
+          ),
+          h('div', { style: { marginTop: 14 } },
+            h(Label, { label: 'Country' }),
+            h('select', { className: 'input', value: form.country, onChange: e => update('country', e.target.value) },
+              ['United States', 'United Kingdom', 'Australia', 'Canada', 'Singapore', 'Japan', 'Germany', 'France', 'Netherlands', 'Indonesia'].map(c => h('option', { key: c, value: c }, c))
+            )
+          ),
+          h('button', { className: 'btn-primary', onClick: () => setStep(2), style: { marginTop: 24, padding: '12px 28px' } }, 'Continue to Payment →')
+        ),
+
+        step === 2 && h('div', { className: 'card', style: { padding: 24 } },
+          h('h2', { style: { fontSize: 18, fontWeight: 700, marginBottom: 20 } }, t.paymentInfo),
+          h('div', {
+            style: {
+              display: 'flex', gap: 12, marginBottom: 20
+            }
+          },
+            ['💳 Card', '🅿️ PayPal', '🏦 Bank'].map(method => h('button', {
+              key: method, className: 'chip',
+              style: { cursor: 'pointer', padding: '8px 16px', fontSize: 13 }
+            }, method))
+          ),
+          h('div', null,
+            h(Label, { label: 'Card Number' }),
+            h('input', { className: 'input', value: form.cardNumber, onChange: e => update('cardNumber', e.target.value), placeholder: '4242 4242 4242 4242', style: { fontFamily: 'monospace', letterSpacing: '0.1em' } })
+          ),
+          h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 14 } },
+            h('div', null, h(Label, { label: 'Expiry' }), h('input', { className: 'input', value: form.cardExpiry, onChange: e => update('cardExpiry', e.target.value), placeholder: 'MM/YY' })),
+            h('div', null, h(Label, { label: 'CVC' }), h('input', { className: 'input', value: form.cardCVC, onChange: e => update('cardCVC', e.target.value), placeholder: '123', type: 'password' })),
+          ),
+          h('div', { style: { marginTop: 14 } },
+            h(Label, { label: 'Name on Card' }),
+            h('input', { className: 'input', value: form.cardName, onChange: e => update('cardName', e.target.value) })
+          ),
+          h('div', {
+            style: {
+              display: 'flex', alignItems: 'center', gap: 8,
+              background: 'var(--surface-2)', padding: 12, borderRadius: 8, marginTop: 16,
+              fontSize: 12, color: 'var(--text-3)'
+            }
+          }, '🔒 Secured with 256-bit SSL encryption'),
+          h('div', { style: { display: 'flex', gap: 12, marginTop: 24 } },
+            h('button', { className: 'btn-secondary', onClick: () => setStep(1), style: { padding: '12px 20px' } }, '← Back'),
+            h('button', { className: 'btn-primary', onClick: handlePlaceOrder, style: { flex: 1, padding: '12px', fontSize: 15 } },
+              loading ? h(Spinner, { size: 20 }) : `🛒 ${t.placeOrder} · ${fmt(total)}`)
+          )
+        )
+      ),
+
+      // Order summary sidebar
+      h('div', { style: { position: 'sticky', top: 80, height: 'fit-content' } },
+        h('div', { className: 'card', style: { padding: 20 } },
+          h('h3', { style: { fontSize: 14, fontWeight: 700, marginBottom: 14 } }, t.orderSummary),
+          h('div', { style: { display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 } },
+            cart.map(item => h('div', { key: item.id, style: { display: 'flex', gap: 10, alignItems: 'center' } },
+              h('div', { style: { width: 40, height: 40, borderRadius: 6, overflow: 'hidden', background: 'var(--surface-2)', flexShrink: 0 } },
+              h('img', { src: item.images[0], alt: item.name, onError: e => { e.target.style.display='none'; }, style: { width: '100%', height: '100%', objectFit: 'cover' } })
+            ),
+              h('div', { style: { flex: 1, fontSize: 13 } },
+                h('div', { style: { fontWeight: 500, lineHeight: 1.3 } }, item.name),
+                h('div', { style: { color: 'var(--text-3)' } }, `×${item.qty}`)
+              ),
+              h('div', { style: { fontWeight: 600 } }, fmt(item.price * item.qty))
+            ))
+          ),
+          h('hr', { style: { marginBottom: 12 } }),
+          [
+            [t.subtotal, fmt(cartTotal)],
+            [t.shipping, shipping === 0 ? `✓ ${t.free}` : fmt(shipping)],
+            [t.tax, fmt(tax)],
+          ].map(([l, v]) => h('div', { key: l, style: { display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 6 } },
+            h('span', { style: { color: 'var(--text-2)' } }, l), h('span', null, v)
+          )),
+          h('hr', { style: { margin: '10px 0' } }),
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 16 } },
+            h('span', null, t.total), h('span', { style: { color: 'var(--brand)' } }, fmt(total))
+          )
+        )
+      )
+    )
+  );
+}
+
+// ============================================================
+// ORDERS PAGE
+// ============================================================
+function OrdersPage() {
+  const { t, orders, user, setPage } = useApp();
+  const [selected, setSelected] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const statusColor = { Processing: 'warning', 'In Transit': 'brand', Delivered: 'success', Cancelled: 'error' };
+  const statusEmoji = { Processing: '⏳', 'In Transit': '✈️', Delivered: '✅', Cancelled: '❌' };
+
+  if (!user) return h('div', { style: { textAlign: 'center', padding: 60 } },
+    h('p', null, 'Please log in to view orders'),
+    h('button', { className: 'btn-primary', onClick: () => setPage('auth'), style: { marginTop: 12 } }, t.login)
+  );
+
+  if (orders.length === 0) return h('div', { style: { textAlign: 'center', padding: 60 } },
+    h('div', { style: { fontSize: 64, marginBottom: 12 } }, '📦'),
+    h('h2', { style: { fontSize: 20, marginBottom: 8 } }, t.noOrders),
+    h('p', { style: { color: 'var(--text-3)' } }, t.noOrdersDesc)
+  );
+
+  const copyTracking = (tracking) => {
+    navigator.clipboard?.writeText(tracking);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return h('div', { style: { maxWidth: 900, margin: '0 auto', padding: '24px' } },
+    h('h1', { className: 'brand-font', style: { fontSize: 28, fontWeight: 700, marginBottom: 24 } }, t.myOrders),
+
+    selected ? h('div', null,
+      h('button', { className: 'btn-ghost', onClick: () => setSelected(null), style: { marginBottom: 16, color: 'var(--brand)', fontWeight: 600 } }, '← Back to Orders'),
+      h('div', { className: 'card', style: { padding: 24 } },
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 } },
+          h('div', null,
+            h('h2', { style: { fontSize: 20, fontWeight: 700, marginBottom: 4 } }, selected.id),
+            h('p', { style: { color: 'var(--text-3)', fontSize: 13 } }, `${t.orderDate}: ${selected.date}`)
+          ),
+          h(Badge, { color: statusColor[selected.status] }, `${statusEmoji[selected.status]} ${t.orderStatus[selected.status]}`)
+        ),
+
+        // Progress tracker
+        h('div', { style: { marginBottom: 24 } },
+          h('div', { style: { display: 'flex', alignItems: 'center', position: 'relative' } },
+            ['Processing', 'In Transit', 'Delivered'].map((s, i) => {
+              const stepIdx = ['Processing', 'In Transit', 'Delivered'].indexOf(selected.status);
+              const done = i <= stepIdx && selected.status !== 'Cancelled';
+              return h('div', { key: s, style: { flex: 1, display: 'flex', flexDirection: 'column', alignItems: i === 0 ? 'flex-start' : i === 2 ? 'flex-end' : 'center' } },
+                h('div', {
+                  style: {
+                    width: 28, height: 28, borderRadius: '50%',
+                    background: done ? 'var(--success)' : 'var(--surface-3)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: 14, marginBottom: 6,
+                    color: done ? 'white' : 'var(--text-3)',
+                    zIndex: 1,
+                  }
+                }, done ? '✓' : '○'),
+                h('span', { style: { fontSize: 11, color: done ? 'var(--success)' : 'var(--text-3)', fontWeight: done ? 600 : 400 } },
+                  t.orderStatus[s])
+              );
+            })
+          )
+        ),
+
+        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 } },
+          [
+            [t.deliveredTo, selected.address],
+            [t.paymentMethod, selected.paymentMethod],
+          ].map(([l, v]) => h('div', { key: l },
+            h('div', { style: { fontSize: 11, fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 } }, l),
+            h('div', { style: { fontSize: 14 } }, v)
+          ))
+        ),
+
+        selected.tracking && h('div', { style: { marginBottom: 20 } },
+          h('div', { style: { fontSize: 11, fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 } }, t.trackingNumber),
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+            h('code', { style: { fontFamily: 'monospace', fontSize: 14, color: 'var(--brand)' } }, selected.tracking),
+            h('button', {
+              className: 'btn-secondary',
+              onClick: () => copyTracking(selected.tracking),
+              style: { padding: '4px 10px', fontSize: 12 }
+            }, copied ? t.copied : t.copy)
+          )
+        ),
+
+        h('div', { style: { fontWeight: 700, fontSize: 18, display: 'flex', justifyContent: 'space-between', paddingTop: 16, borderTop: '1px solid var(--border)' } },
+          h('span', null, t.total), h('span', { style: { color: 'var(--brand)' } }, fmt(selected.total))
+        )
+      )
+    ) : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 12 } },
+      orders.map(order => h('div', {
+        key: order.id, className: 'card',
+        style: { padding: 18, cursor: 'pointer', transition: 'border-color 0.2s' },
+        onClick: () => setSelected(order),
+        onMouseEnter: e => e.currentTarget.style.borderColor = 'var(--brand)',
+        onMouseLeave: e => e.currentTarget.style.borderColor = 'var(--border)',
+      },
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 } },
+          h('div', null,
+            h('span', { style: { fontWeight: 700, fontSize: 15, color: 'var(--brand)' } }, order.id),
+            h('span', { style: { color: 'var(--text-3)', fontSize: 13, marginLeft: 12 } }, order.date)
+          ),
+          h(Badge, { color: statusColor[order.status] }, `${statusEmoji[order.status]} ${t.orderStatus[order.status]}`)
+        ),
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 14 } },
+          h('span', { style: { color: 'var(--text-2)' } }, `${order.items.length} items`),
+          h('span', { style: { fontWeight: 700 } }, fmt(order.total))
+        )
+      ))
+    )
+  );
+}
+
+// ============================================================
+// AUTH PAGE
+// ============================================================
+function AuthPage() {
+  const { t, login, setPage, showToast } = useApp();
+  const [mode, setMode] = useState('login');
+  const [email, setEmail] = useState('user@example.com');
+  const [password, setPassword] = useState('password123');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = (isAdmin = false) => {
+    setLoading(true);
+    setTimeout(() => {
+      login(isAdmin ? 'admin@nusaMART.com' : email, password, isAdmin);
+      setLoading(false);
+      if (mode === 'signup') showToast(t.signupSuccess, 'success');
+    }, 1200);
+  };
+
+  return h('div', {
+    style: {
+      minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      padding: 24,
+      background: 'var(--surface-2)',
+    }
+  },
+    h('div', { className: 'card', style: { width: '100%', maxWidth: 420, padding: 32 } },
+      h('div', { style: { textAlign: 'center', marginBottom: 28 } },
+        h('div', { style: { fontSize: 40, marginBottom: 8 } }, '🏝'),
+        h('h1', { className: 'brand-font', style: { fontSize: 24, fontWeight: 700, color: 'var(--brand)' } }, t.brand),
+        h('p', { style: { color: 'var(--text-3)', fontSize: 13, marginTop: 4 } }, mode === 'login' ? t.welcomeBack : 'Create your account')
+      ),
+
+      mode === 'signup' && h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 } },
+        h('div', null,
+          h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', display: 'block', marginBottom: 4 } }, t.firstName),
+          h('input', { className: 'input', value: firstName, onChange: e => setFirstName(e.target.value), placeholder: 'John' })
+        ),
+        h('div', null,
+          h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', display: 'block', marginBottom: 4 } }, t.lastName),
+          h('input', { className: 'input', value: lastName, onChange: e => setLastName(e.target.value), placeholder: 'Doe' })
+        ),
+      ),
+
+      h('div', { style: { marginBottom: 14 } },
+        h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', display: 'block', marginBottom: 4 } }, t.email),
+        h('input', { className: 'input', type: 'email', value: email, onChange: e => setEmail(e.target.value) })
+      ),
+
+      h('div', { style: { marginBottom: 8 } },
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: 4 } },
+          h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)' } }, t.password),
+          mode === 'login' && h('button', { className: 'btn-ghost', style: { padding: 0, fontSize: 12, color: 'var(--brand)' } }, t.forgotPassword)
+        ),
+        h('input', { className: 'input', type: 'password', value: password, onChange: e => setPassword(e.target.value) })
+      ),
+
+      h('button', {
+        className: 'btn-primary',
+        onClick: () => handleSubmit(false),
+        style: { width: '100%', padding: '12px', marginTop: 16, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }
+      }, loading ? h(Spinner, { size: 18 }) : mode === 'login' ? t.login : t.signup),
+
+      h('div', { style: { display: 'flex', gap: 8, marginTop: 10 } },
+        h('button', {
+          className: 'btn-secondary',
+          onClick: () => handleSubmit(false),
+          style: { flex: 1, padding: '10px', fontSize: 13 }
+        }, `👤 ${t.demoLogin}`),
+        h('button', {
+          className: 'btn-secondary',
+          onClick: () => handleSubmit(true),
+          style: { flex: 1, padding: '10px', fontSize: 13 }
+        }, `👑 ${t.adminLogin}`)
+      ),
+
+      h('div', { style: { textAlign: 'center', marginTop: 20, fontSize: 13, color: 'var(--text-3)' } },
+        mode === 'login' ? t.newCustomer : t.alreadyAccount,
+        ' ',
+        h('button', {
+          className: 'btn-ghost',
+          onClick: () => setMode(m => m === 'login' ? 'signup' : 'login'),
+          style: { padding: 0, color: 'var(--brand)', fontWeight: 600, fontSize: 13 }
+        }, mode === 'login' ? t.signup : t.login)
+      )
+    )
+  );
+}
+
+// ============================================================
+// ACCOUNT PAGE
+// ============================================================
+function AccountPage() {
+  const { t, user, setDarkMode, darkMode, lang, setLang, logout, setPage } = useApp();
+  const [tab, setTab] = useState('profile');
+  const [form, setForm] = useState({ name: user?.name || '', email: user?.email || '', phone: '+1 555 0123', address: '123 Main St, New York, NY' });
+  const [saved, setSaved] = useState(false);
+
+  if (!user) return h('div', { style: { textAlign: 'center', padding: 60 } },
+    h('button', { className: 'btn-primary', onClick: () => setPage('auth') }, t.login)
+  );
+
+  return h('div', { style: { maxWidth: 800, margin: '0 auto', padding: '24px' } },
+    h('div', { style: { display: 'flex', gap: 24 } },
+      // Sidebar
+      h('div', { style: { width: 200, flexShrink: 0 } },
+        h('div', { className: 'card', style: { padding: 20 } },
+          h('div', { style: { textAlign: 'center', marginBottom: 16 } },
+            h('div', { style: { fontSize: 52, marginBottom: 8 } }, user.avatar),
+            h('div', { style: { fontWeight: 700, fontSize: 15 } }, user.name),
+            h('div', { style: { fontSize: 12, color: 'var(--text-3)' } }, user.email),
+            user.role === 'admin' && h(Badge, { color: 'brand' }, '👑 Admin')
+          ),
+          ['profile', 'settings'].map(t2 => h('button', {
+            key: t2, className: 'btn-ghost',
+            onClick: () => setTab(t2),
+            style: {
+              width: '100%', textAlign: 'left', fontSize: 13,
+              fontWeight: tab === t2 ? 600 : 400,
+              color: tab === t2 ? 'var(--brand)' : 'var(--text-2)',
+              background: tab === t2 ? 'var(--brand-light)' : 'transparent',
+              borderRadius: 6, marginBottom: 2,
+            }
+          }, `${t2 === 'profile' ? '👤' : '⚙️'} ${t[t2]}`)),
+          h('hr', { style: { margin: '12px 0' } }),
+          h('button', {
+            className: 'btn-ghost',
+            onClick: logout,
+            style: { width: '100%', textAlign: 'left', fontSize: 13, color: 'var(--brand)' }
+          }, `🚪 ${t.logout}`)
+        )
+      ),
+
+      // Content
+      h('div', { style: { flex: 1 } },
+        tab === 'profile' ? h('div', { className: 'card', style: { padding: 24 } },
+          h('h2', { style: { fontSize: 18, fontWeight: 700, marginBottom: 20 } }, t.profile),
+          [
+            { key: 'name', label: t.name, icon: '👤' },
+            { key: 'email', label: t.email, icon: '📧' },
+            { key: 'phone', label: t.phone, icon: '📱' },
+            { key: 'address', label: t.address, icon: '📍' },
+          ].map(({ key, label, icon }) => h('div', { key, style: { marginBottom: 16 } },
+            h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', display: 'block', marginBottom: 4 } }, `${icon} ${label}`),
+            h('input', {
+              className: 'input',
+              value: form[key],
+              onChange: e => { setForm(f => ({ ...f, [key]: e.target.value })); setSaved(false); }
+            })
+          )),
+          h('div', { style: { display: 'flex', gap: 12 } },
+            h('button', {
+              className: 'btn-primary',
+              onClick: () => { setSaved(true); setTimeout(() => setSaved(false), 2000); },
+              style: { padding: '10px 24px' }
+            }, saved ? '✓ Saved!' : t.save),
+          )
+        ) : h('div', { className: 'card', style: { padding: 24 } },
+          h('h2', { style: { fontSize: 18, fontWeight: 700, marginBottom: 20 } }, t.settings),
+          // Dark mode toggle
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 } },
+            h('div', null,
+              h('div', { style: { fontWeight: 600, fontSize: 14 } }, `${darkMode ? '🌙' : '☀️'} ${t.darkMode}`),
+              h('div', { style: { fontSize: 12, color: 'var(--text-3)', marginTop: 2 } }, 'Switch between light and dark theme')
+            ),
+            h('button', {
+              onClick: () => setDarkMode(d => !d),
+              style: {
+                width: 48, height: 26, borderRadius: 13,
+                background: darkMode ? 'var(--brand)' : 'var(--surface-3)',
+                border: '1px solid var(--border)',
+                cursor: 'pointer', position: 'relative', transition: 'background 0.3s',
+              }
+            },
+              h('div', {
+                style: {
+                  position: 'absolute', top: 2,
+                  left: darkMode ? 22 : 2,
+                  width: 20, height: 20, borderRadius: '50%',
+                  background: 'white', transition: 'left 0.3s',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.2)',
+                }
+              })
+            )
+          ),
+
+          h('hr', { style: { marginBottom: 20 } }),
+
+          // Language
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+            h('div', null,
+              h('div', { style: { fontWeight: 600, fontSize: 14 } }, `🌐 ${t.language}`),
+              h('div', { style: { fontSize: 12, color: 'var(--text-3)', marginTop: 2 } }, 'Choose your preferred language')
+            ),
+            h('div', { style: { display: 'flex', gap: 8 } },
+              [['en', '🇺🇸 English'], ['id', '🇮🇩 Indonesia']].map(([l, label]) => h('button', {
+                key: l,
+                className: 'btn-ghost',
+                onClick: () => setLang(l),
+                style: {
+                  fontSize: 13, fontWeight: lang === l ? 700 : 400,
+                  color: lang === l ? 'var(--brand)' : 'var(--text-2)',
+                  border: `1px solid ${lang === l ? 'var(--brand)' : 'var(--border)'}`,
+                  borderRadius: 6, padding: '6px 12px',
+                }
+              }, label))
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+// ============================================================
+// ADMIN PANEL
+// ============================================================
+function AdminPage() {
+  const { t, user, setPage, products, setProducts, orders, adminSection, setAdminSection } = useApp();
+
+  if (!user || user.role !== 'admin') return h('div', { style: { textAlign: 'center', padding: 60 } },
+    h('p', { style: { marginBottom: 12 } }, 'Admin access required'),
+    h('button', { className: 'btn-primary', onClick: () => setPage('auth') }, t.adminLogin)
+  );
+
+  const totalRevenue = orders.reduce((s, o) => s + o.total, 0);
+  const stats = [
+    { icon: '💰', label: t.totalRevenue, value: fmt(totalRevenue), color: 'var(--brand)' },
+    { icon: '📦', label: t.totalOrders, value: orders.length, color: '#1A8C5B' },
+    { icon: '🛍️', label: t.activeProducts, value: products.length, color: '#7C3AED' },
+    { icon: '👥', label: t.totalCustomers, value: '1,284', color: '#0EA5E9' },
+  ];
+
+  return h('div', { style: { maxWidth: 1280, margin: '0 auto', padding: '24px' } },
+    h('div', { style: { display: 'flex', gap: 24 } },
+      // Sidebar
+      h('aside', { style: { width: 200, flexShrink: 0 } },
+        h('div', { className: 'card', style: { padding: 16 } },
+          h('div', { style: { fontSize: 12, fontWeight: 700, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 12 } }, t.adminPanel),
+          ['dashboard', 'inventory', 'orders', 'settings'].map(sec => h('button', {
+            key: sec, className: 'btn-ghost',
+            onClick: () => setAdminSection(sec),
+            style: {
+              width: '100%', textAlign: 'left', fontSize: 13,
+              fontWeight: adminSection === sec ? 700 : 400,
+              color: adminSection === sec ? 'var(--brand)' : 'var(--text-2)',
+              background: adminSection === sec ? 'var(--brand-light)' : 'transparent',
+              borderRadius: 6, marginBottom: 2, padding: '8px 10px',
+            }
+          }, {
+            dashboard: `📊 ${t.dashboard}`,
+            inventory: `📦 ${t.inventory}`,
+            orders: `🛒 ${t.orders}`,
+            settings: `⚙️ ${t.settings}`,
+          }[sec]))
+        )
+      ),
+
+      // Content
+      h('main', { style: { flex: 1 } },
+        adminSection === 'dashboard' && h('div', null,
+          h('h1', { style: { fontSize: 22, fontWeight: 700, marginBottom: 20 } }, `📊 ${t.dashboard}`),
+          // Stats grid
+          h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 24 } },
+            stats.map(s => h('div', { key: s.label, className: 'card', style: { padding: 20 } },
+              h('div', { style: { fontSize: 28, marginBottom: 8 } }, s.icon),
+              h('div', { className: 'brand-font', style: { fontSize: 26, fontWeight: 700, color: s.color, marginBottom: 4 } }, s.value),
+              h('div', { style: { fontSize: 13, color: 'var(--text-3)' } }, s.label)
+            ))
+          ),
+
+          // Revenue chart (simple visual)
+          h('div', { className: 'card', style: { padding: 20, marginBottom: 20 } },
+            h('h2', { style: { fontSize: 16, fontWeight: 700, marginBottom: 16 } }, 'Monthly Revenue'),
+            h('div', { style: { display: 'flex', alignItems: 'flex-end', gap: 8, height: 120 } },
+              [65, 82, 74, 90, 78, 95, 88, 110, 98, 105, 92, 115].map((v, i) => {
+                const months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+                return h('div', { key: i, style: { flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 } },
+                  h('div', {
+                    style: {
+                      width: '100%', height: `${v}%`,
+                      background: i === 11 ? 'var(--brand)' : 'var(--surface-3)',
+                      borderRadius: '4px 4px 0 0',
+                      transition: 'height 0.5s',
+                    }
+                  }),
+                  h('span', { style: { fontSize: 10, color: 'var(--text-3)' } }, months[i])
+                );
+              })
+            )
+          ),
+
+          // Recent orders
+          h('div', { className: 'card', style: { padding: 20 } },
+            h('h2', { style: { fontSize: 16, fontWeight: 700, marginBottom: 14 } }, t.recentOrders),
+            h('div', { style: { overflowX: 'auto' } },
+              h('table', null,
+                h('thead', null, h('tr', null, ['Order ID', t.status, t.total, 'Date'].map(h => h('th', { key: h }, h)))),
+                h('tbody', null, orders.slice(0, 5).map(o => h('tr', { key: o.id },
+                  h('td', { style: { color: 'var(--brand)', fontWeight: 600 } }, o.id),
+                  h('td', null, h(Badge, { color: { Processing: 'warning', 'In Transit': 'brand', Delivered: 'success', Cancelled: 'error' }[o.status] }, t.orderStatus[o.status])),
+                  h('td', { style: { fontWeight: 600 } }, fmt(o.total)),
+                  h('td', { style: { color: 'var(--text-3)' } }, o.date)
+                )))
+              )
+            )
+          )
+        ),
+
+        adminSection === 'inventory' && h('div', null,
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 } },
+            h('h1', { style: { fontSize: 22, fontWeight: 700 } }, `📦 ${t.inventory}`),
+            h('button', { className: 'btn-primary', style: { padding: '10px 18px' } }, `+ ${t.addProduct}`)
+          ),
+          h('div', { className: 'card', style: { overflow: 'hidden' } },
+            h('div', { style: { overflowX: 'auto' } },
+              h('table', null,
+                h('thead', null, h('tr', null,
+                  ['Product', t.category, t.price, t.stock, 'Rating', t.status, t.actions].map(col => h('th', { key: col }, col))
+                )),
+                h('tbody', null, products.map(p => h('tr', { key: p.id },
+                  h('td', null, h('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
+                    h('div', { style: { width: 40, height: 40, borderRadius: 6, overflow: 'hidden', background: 'var(--surface-2)', flexShrink: 0 } },
+                      h('img', { src: p.images[0], alt: p.name, onError: e => { e.target.style.display='none'; }, style: { width: '100%', height: '100%', objectFit: 'cover' } })
+                    ),
+                    h('div', null,
+                      h('div', { style: { fontWeight: 600, fontSize: 13 } }, p.name.length > 30 ? p.name.substring(0, 30) + '…' : p.name),
+                      h('div', { style: { fontSize: 11, color: 'var(--text-3)' } }, p.sku)
+                    )
+                  )),
+                  h('td', { style: { fontSize: 12, color: 'var(--text-3)' } }, p.category),
+                  h('td', { style: { fontWeight: 600, color: 'var(--brand)' } }, fmt(p.price)),
+                  h('td', null, h(Badge, { color: p.stock < 10 ? 'error' : p.stock < 30 ? 'warning' : 'success' }, p.stock)),
+                  h('td', { style: { fontSize: 13 } }, `★ ${p.rating}`),
+                  h('td', null, h(Badge, { color: p.stock > 0 ? 'success' : 'error' }, p.stock > 0 ? 'Active' : 'OOS')),
+                  h('td', null, h('div', { style: { display: 'flex', gap: 6 } },
+                    h('button', { className: 'btn-secondary', style: { padding: '4px 10px', fontSize: 12 } }, '✏️'),
+                    h('button', {
+                      className: 'btn-ghost',
+                      style: { padding: '4px 10px', fontSize: 12, color: 'var(--brand)' },
+                      onClick: () => setProducts(prev => prev.filter(prod => prod.id !== p.id))
+                    }, '🗑️')
+                  ))
+                )))
+              )
+            )
+          )
+        ),
+
+        adminSection === 'orders' && h('div', null,
+          h('h1', { style: { fontSize: 22, fontWeight: 700, marginBottom: 20 } }, `🛒 ${t.orders}`),
+          h('div', { className: 'card', style: { overflow: 'hidden' } },
+            h('table', null,
+              h('thead', null, h('tr', null, ['Order ID', 'Customer', t.total, t.status, 'Date', t.actions].map(col => h('th', { key: col }, col)))),
+              h('tbody', null, orders.map(o => h('tr', { key: o.id },
+                h('td', { style: { color: 'var(--brand)', fontWeight: 600 } }, o.id),
+                h('td', null, o.userId || 'guest'),
+                h('td', { style: { fontWeight: 600 } }, fmt(o.total)),
+                h('td', null, h(Badge, { color: { Processing: 'warning', 'In Transit': 'brand', Delivered: 'success', Cancelled: 'error' }[o.status] }, o.status)),
+                h('td', { style: { color: 'var(--text-3)' } }, o.date),
+                h('td', null, h('button', { className: 'btn-secondary', style: { padding: '4px 10px', fontSize: 12 } }, 'View'))
+              )))
+            )
+          )
+        ),
+
+        adminSection === 'settings' && h('div', { className: 'card', style: { padding: 24 } },
+          h('h2', { style: { fontSize: 18, fontWeight: 700, marginBottom: 20 } }, '⚙️ Store Settings'),
+          [
+            ['Store Name', 'NusaMart'],
+            ['Store Email', 'hello@nusaMART.com'],
+            ['Currency', 'USD ($)'],
+            ['Timezone', 'UTC+7 (WIB)'],
+            ['Tax Rate', '8%'],
+          ].map(([label, val]) => h('div', { key: label, style: { marginBottom: 16 } },
+            h('label', { style: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', display: 'block', marginBottom: 4 } }, label),
+            h('input', { className: 'input', defaultValue: val })
+          )),
+          h('button', { className: 'btn-primary', style: { padding: '10px 24px' } }, t.save)
+        )
+      )
+    )
+  );
+}
+
+// ============================================================
+// WISHLIST PAGE
+// ============================================================
+function WishlistPage() {
+  const { t, wishlist, addToCart, toggleWishlist, setPage, setSelectedProduct } = useApp();
+  return h('div', { style: { maxWidth: 1280, margin: '0 auto', padding: '24px' } },
+    h('h1', { className: 'brand-font', style: { fontSize: 26, fontWeight: 700, marginBottom: 24 } }, `♡ ${t.wishlist} (${wishlist.length})`),
+    wishlist.length === 0
+      ? h('div', { style: { textAlign: 'center', padding: 60, color: 'var(--text-3)' } },
+          h('div', { style: { fontSize: 64, marginBottom: 12 } }, '🤍'),
+          h('p', { style: { marginBottom: 16 } }, 'Your wishlist is empty'),
+          h('button', { className: 'btn-primary', onClick: () => setPage('products') }, t.shopNow)
+        )
+      : h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 20 } },
+          wishlist.map(p => h(ProductCard, { key: p.id, product: p, addToCart, setSelectedProduct, wishlist, toggleWishlist }))
+        )
+  );
+}
+
+// ============================================================
+// FOOTER
+// ============================================================
+function Footer() {
+  const { t } = useApp();
+  return h('footer', {
+    style: {
+      background: 'var(--surface-3)',
+      borderTop: '1px solid var(--border)',
+      padding: '48px 24px 24px',
+      marginTop: 80,
+    }
+  },
+    h('div', { style: { maxWidth: 1280, margin: '0 auto' } },
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 32, marginBottom: 48 } },
+        // Brand column
+        h('div', null,
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 } },
+            h('span', { style: { fontSize: 24 } }, '🏝'),
+            h('span', { className: 'brand-font', style: { fontSize: 20, fontWeight: 700, color: 'var(--brand)' } }, t.brand)
+          ),
+          h('p', { style: { fontSize: 13, color: 'var(--text-3)', lineHeight: 1.7, marginBottom: 16 } }, t.tagline),
+          h('div', { style: { display: 'flex', gap: 8 } },
+            ['📘 Facebook', '📸 Instagram', '🐦 Twitter'].map(s => h('button', {
+              key: s,
+              className: 'btn-secondary',
+              style: { padding: '6px 10px', fontSize: 12 }
+            }, s.split(' ')[0]))
+          )
+        ),
+        // Links
+        ...[
+          ['Shop', ['Batik & Textiles', 'Coffee & Tea', 'Spices', 'Jewelry', 'Art & Crafts', 'Home Decor']],
+          ['Company', ['About Us', 'Our Artisans', 'Sustainability', 'Press', 'Careers']],
+          ['Support', ['Track Order', 'Shipping Info', 'Returns', 'FAQ', 'Contact Us']],
+        ].map(([title, links]) => h('div', { key: title },
+          h('h4', { style: { fontWeight: 700, fontSize: 13, marginBottom: 14 } }, title),
+          h('ul', { style: { listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 } },
+            links.map(link => h('li', { key: link },
+              h('a', { href: '#', style: { fontSize: 13, color: 'var(--text-3)', textDecoration: 'none' } }, link)
+            ))
+          )
+        ))
+      ),
+      h('hr', { style: { marginBottom: 20 } }),
+      h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 } },
+        h('p', { style: { fontSize: 12, color: 'var(--text-3)' } }, `© 2024 ${t.brand}. All rights reserved. Made with ❤️ for Indonesia.`),
+        h('div', { style: { display: 'flex', gap: 16, fontSize: 12, color: 'var(--text-3)' } },
+          ['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map(p => h('a', { key: p, href: '#', style: { color: 'var(--text-3)', textDecoration: 'none' } }, p))
+        )
+      )
+    )
+  );
+}
+
+// ============================================================
+// DATABASE SCHEMA DISPLAY PAGE
+// ============================================================
+function SchemaPage() {
+  const schemas = [
+    {
+      name: 'Users Collection',
+      icon: '👥',
+      fields: [
+        { field: '_id', type: 'ObjectId', note: 'Primary key, auto-generated' },
+        { field: 'firstName', type: 'String', note: 'Required, max 50 chars' },
+        { field: 'lastName', type: 'String', note: 'Required' },
+        { field: 'email', type: 'String', note: 'Unique, indexed, lowercase' },
+        { field: 'passwordHash', type: 'String', note: 'bcrypt hashed, min 12 rounds' },
+        { field: 'role', type: 'Enum', note: "['customer','admin'], default: customer" },
+        { field: 'avatar', type: 'String', note: 'URL or null' },
+        { field: 'phone', type: 'String', note: 'E.164 format' },
+        { field: 'addresses', type: 'Array<AddressSchema>', note: 'Embedded address objects' },
+        { field: 'wishlist', type: 'Array<ObjectId>', note: 'Ref: Products' },
+        { field: 'refreshToken', type: 'String', note: 'JWT refresh token' },
+        { field: 'isVerified', type: 'Boolean', note: 'Email verified flag' },
+        { field: 'createdAt', type: 'Date', note: 'Auto via timestamps' },
+        { field: 'updatedAt', type: 'Date', note: 'Auto via timestamps' },
+      ]
+    },
+    {
+      name: 'Products Collection',
+      icon: '🛍️',
+      fields: [
+        { field: '_id', type: 'ObjectId', note: 'Primary key' },
+        { field: 'name', type: 'String', note: 'Required, indexed' },
+        { field: 'nameId', type: 'String', note: 'Indonesian name' },
+        { field: 'slug', type: 'String', note: 'Unique URL-safe identifier' },
+        { field: 'description', type: 'String', note: 'Rich text, max 2000 chars' },
+        { field: 'descriptionId', type: 'String', note: 'Indonesian description' },
+        { field: 'price', type: 'Number', note: 'USD, min: 0, required' },
+        { field: 'originalPrice', type: 'Number', note: 'For discount display' },
+        { field: 'currency', type: 'String', note: 'Default: USD' },
+        { field: 'category', type: 'ObjectId', note: 'Ref: Categories, indexed' },
+        { field: 'tags', type: 'Array<String>', note: 'Search & filter tags' },
+        { field: 'images', type: 'Array<String>', note: 'Cloudinary URLs' },
+        { field: 'stock', type: 'Number', note: 'Integer, min: 0' },
+        { field: 'sku', type: 'String', note: 'Unique stock keeping unit' },
+        { field: 'origin', type: 'String', note: 'Geographic origin' },
+        { field: 'weight', type: 'Number', note: 'kg, for shipping calculation' },
+        { field: 'rating', type: 'Number', note: 'Computed aggregate, 0-5' },
+        { field: 'reviewCount', type: 'Number', note: 'Total reviews count' },
+        { field: 'soldCount', type: 'Number', note: 'Total units sold' },
+        { field: 'featured', type: 'Boolean', note: 'Featured product flag' },
+        { field: 'isActive', type: 'Boolean', note: 'Soft delete flag' },
+        { field: 'artisanId', type: 'ObjectId', note: 'Ref: Artisans' },
+      ]
+    },
+    {
+      name: 'Orders Collection',
+      icon: '📦',
+      fields: [
+        { field: '_id', type: 'ObjectId', note: 'Primary key' },
+        { field: 'orderNumber', type: 'String', note: 'Human-readable: NM-YYYYMMDD-XXXX' },
+        { field: 'userId', type: 'ObjectId', note: 'Ref: Users, indexed' },
+        { field: 'items', type: 'Array<OrderItemSchema>', note: 'Embedded order items' },
+        { field: 'shippingAddress', type: 'AddressSchema', note: 'Embedded snapshot' },
+        { field: 'status', type: 'Enum', note: "['pending','processing','shipped','delivered','cancelled','refunded']" },
+        { field: 'paymentStatus', type: 'Enum', note: "['pending','paid','refunded','failed']" },
+        { field: 'paymentMethod', type: 'String', note: "stripe | paypal | bank_transfer" },
+        { field: 'stripePaymentIntentId', type: 'String', note: 'Stripe reference' },
+        { field: 'subtotal', type: 'Number', note: 'Before tax/shipping, USD' },
+        { field: 'shippingCost', type: 'Number', note: 'USD' },
+        { field: 'taxAmount', type: 'Number', note: 'USD' },
+        { field: 'total', type: 'Number', note: 'Grand total, USD' },
+        { field: 'currency', type: 'String', note: 'Default: USD' },
+        { field: 'trackingNumber', type: 'String', note: 'Carrier tracking ID' },
+        { field: 'carrier', type: 'String', note: 'DHL, FedEx, JNE, etc.' },
+        { field: 'estimatedDelivery', type: 'Date', note: 'Calculated at dispatch' },
+        { field: 'deliveredAt', type: 'Date', note: 'Actual delivery timestamp' },
+        { field: 'notes', type: 'String', note: 'Customer or admin notes' },
+      ]
+    },
+  ];
+
+  return h('div', { style: { maxWidth: 1100, margin: '0 auto', padding: 24 } },
+    h('h1', { className: 'brand-font', style: { fontSize: 26, fontWeight: 700, marginBottom: 8 } }, '🗄️ MongoDB Database Schema'),
+    h('p', { style: { color: 'var(--text-3)', marginBottom: 24, fontSize: 14 } }, 'Complete NoSQL schema for NusaMart — MongoDB 7.0 with Mongoose ODM'),
+
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: 20 } },
+      schemas.map(schema => h('div', { key: schema.name, className: 'card', style: { overflow: 'hidden' } },
+        h('div', { style: { padding: '16px 20px', background: 'var(--surface-2)', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 10 } },
+          h('span', { style: { fontSize: 20 } }, schema.icon),
+          h('h2', { style: { fontSize: 16, fontWeight: 700 } }, schema.name)
+        ),
+        h('div', { style: { overflowX: 'auto' } },
+          h('table', null,
+            h('thead', null, h('tr', null, ['Field', 'Type', 'Description'].map(col => h('th', { key: col }, col)))),
+            h('tbody', null, schema.fields.map(f => h('tr', { key: f.field },
+              h('td', null, h('code', { style: { fontFamily: 'monospace', fontSize: 13, color: 'var(--brand)', background: 'var(--brand-light)', padding: '2px 6px', borderRadius: 4 } }, f.field)),
+              h('td', null, h('span', { style: { fontSize: 12, fontWeight: 600, color: '#7C3AED', background: '#EDE9FE', padding: '2px 6px', borderRadius: 4 } }, f.type)),
+              h('td', { style: { fontSize: 13, color: 'var(--text-2)' } }, f.note)
+            )))
+          )
+        )
+      )),
+
+      // API endpoints
+      h('div', { className: 'card', style: { padding: 20 } },
+        h('h2', { style: { fontSize: 18, fontWeight: 700, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 } }, '🔌 REST API Endpoints'),
+        h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+          [
+            ['POST', '/api/auth/register', 'Register new user'],
+            ['POST', '/api/auth/login', 'Login, returns JWT + refresh token'],
+            ['POST', '/api/auth/refresh', 'Refresh access token'],
+            ['GET', '/api/products', 'List products (filter, sort, paginate)'],
+            ['GET', '/api/products/:id', 'Get product by ID or slug'],
+            ['POST', '/api/products', 'Create product (Admin)'],
+            ['PUT', '/api/products/:id', 'Update product (Admin)'],
+            ['DELETE', '/api/products/:id', 'Soft delete product (Admin)'],
+            ['GET', '/api/orders', 'Get user orders'],
+            ['POST', '/api/orders', 'Create order'],
+            ['GET', '/api/orders/:id', 'Get order details + tracking'],
+            ['POST', '/api/payments/intent', 'Create Stripe payment intent'],
+            ['POST', '/api/payments/webhook', 'Stripe webhook handler'],
+            ['GET', '/api/admin/stats', 'Dashboard stats (Admin)'],
+          ].map(([method, path, desc]) => h('div', { key: path, style: { display: 'flex', gap: 12, alignItems: 'flex-start', padding: '8px 0', borderBottom: '1px solid var(--border)' } },
+            h('span', {
+              style: {
+                flexShrink: 0, width: 56, padding: '2px 6px', borderRadius: 4,
+                fontSize: 11, fontWeight: 700, textAlign: 'center',
+                background: { POST: '#dcfce7', GET: '#dbeafe', PUT: '#fef9c3', DELETE: '#fee2e2' }[method],
+                color: { POST: '#166534', GET: '#1e40af', PUT: '#854d0e', DELETE: '#991b1b' }[method],
+              }
+            }, method),
+            h('code', { style: { fontFamily: 'monospace', fontSize: 13, flex: 1, color: 'var(--text)' } }, path),
+            h('span', { style: { fontSize: 13, color: 'var(--text-3)' } }, desc)
+          ))
+        )
+      )
+    )
+  );
+}
+
+// ============================================================
+// MAIN APP
+// ============================================================
+function App() {
+  const ctx = useApp();
+  if (!ctx) return null;
+  const { page, toast, selectedProduct } = ctx;
+
+  const pageMap = {
+    home: HomePage,
+    products: ProductsPage,
+    product: selectedProduct ? ProductPage : ProductsPage,
+    cart: CartPage,
+    checkout: CartPage, // Will render cart or checkout based on logic
+    orders: OrdersPage,
+    auth: AuthPage,
+    account: AccountPage,
+    admin: AdminPage,
+    wishlist: WishlistPage,
+    schema: SchemaPage,
+  };
+
+  const CurrentPage = pageMap[page] || HomePage;
+
+  // Special case: checkout renders CheckoutPage
+  const PageComponent = page === 'checkout' ? CheckoutPage : CurrentPage;
+
+  return h('div', { style: { minHeight: '100vh', display: 'flex', flexDirection: 'column' } },
+    h(Header),
+    h('main', { style: { flex: 1 } },
+      h(PageComponent, { key: page })
+    ),
+    h(Footer),
+    // Admin schema link (only visible to admin)
+    ctx.user?.role === 'admin' && page === 'admin' && h('div', {
+      style: { position: 'fixed', bottom: 24, left: 24, zIndex: 100 }
+    },
+      h('button', {
+        className: 'btn-secondary',
+        onClick: () => ctx.setPage('schema'),
+        style: { fontSize: 12 }
+      }, '🗄️ DB Schema')
+    ),
+    toast && h(Toast, { key: toast.msg, message: toast.msg, type: toast.type })
+  );
+}
+
+function Root() {
+  return h(AppProvider, null, h(App));
+}
+
+createRoot(document.getElementById('root')).render(h(Root));
+  </script>
+</body>
+</html>
